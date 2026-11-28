@@ -138,6 +138,22 @@ th.n{min-width:92px;max-width:104px;font-size:12px}td button{min-width:30px;heig
 @media(prefers-reduced-motion:reduce){#bg{animation:none}}
 @media(max-width:900px){.home3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){#pbm{display:none}.term{max-width:100%;width:100%}.hdr{padding:8px}.hl{gap:8px}}
+.term{background:none!important;padding:0!important;color:var(--mut)!important;font-family:inherit!important;font-size:12.5px!important;max-width:380px}
+.term #pq::before,.term #pq::after{content:none!important}
+.stk{font-size:12px;font-weight:700;background:var(--off);border-radius:10px;padding:3px 8px;white-space:nowrap}.q2{display:none}
+@media(min-width:901px){#daily svg,#weekly svg{max-height:150px}.home3>.stack>.card{padding:10px 14px}}
+@media(max-width:700px){
+body{padding-bottom:84px}input,select,textarea{font-size:16px!important}#toast{bottom:92px!important}
+.hdr{flex-direction:column;align-items:stretch;gap:6px}.hl{justify-content:space-between}.term{max-width:100%}
+.q2{display:block;font-size:12px;color:var(--mut)}.term #pq,.q2{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.ctl{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:6px}.ctl::-webkit-scrollbar{display:none}.ctl>*{flex:none}.ctl .q{display:none}
+.tabs{position:fixed!important;inset-inline:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom))!important;gap:0!important;justify-content:space-around;overflow:visible!important;flex-wrap:nowrap!important}
+.tabs .b{flex:1!important;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;padding:4px 2px;border:0!important;background:none!important;box-shadow:none!important;color:var(--mut)}.tabs .b.p{color:var(--on);font-weight:800}
+.tabs .b::before{font-size:21px;line-height:1.1}.tabs [data-tab=home]::before{content:"🏠"}.tabs [data-tab=year]::before{content:"📅"}.tabs [data-tab=garden]::before{content:"🌱"}.tabs [data-tab=day]::before{content:"📝"}
+.t{min-height:52px;font-size:16px}.t .k{width:28px;height:28px}
+[data-tm="45"],[data-tm="60"]{display:none}
+.ov:has(.pop){align-items:end;padding:0}.ov>.pop{max-width:none;width:100%;border-radius:18px 18px 0 0;max-height:86vh}
+}
 </style>
 </head>
 <body>
@@ -146,9 +162,10 @@ th.n{min-width:92px;max-width:104px;font-size:12px}td button{min-width:30px;heig
 <section class="top">
  <div class="card hdr">
   <div class="hl"><img src="icon-192.png" alt="" style="width:32px;height:32px;border-radius:9px">
-   <div class="gb"><span id="gr"></span><small id="gs"></small></div><span id="ck"></span>
+   <div class="gb"><span id="gr"></span><small id="gs"></small></div><span class="stk" id="stk"></span><span id="ck"></span>
    <div class="tmr"><span id="tv">25:00</span><button class="b p" id="tgo">▶</button><button class="b" id="trs">⟲</button><button class="b" data-tm="25">25</button><button class="b" data-tm="45">45</button><button class="b" data-tm="60">60</button><button class="b" data-tm="0">⏱</button></div></div>
-  <div class="term"><span class="dts"><i></i><i></i><i></i></span><small data-i="pqt"></small><span id="pq"></span></div>
+  <div class="term"><span id="pq"></span></div>
+ <div class="q2" id="qt2"></div>
  </div>
  <div class="card ctl">
   <button class="b pv" data-nav="-1"></button>
@@ -196,10 +213,10 @@ th.n{min-width:92px;max-width:104px;font-size:12px}td button{min-width:30px;heig
   <div class="wrap" id="gw"></div></div>
  <div class="stack">
   <div class="card"><div class="hd" data-i="hdDaily"></div><div id="daily"></div></div>
-  <div class="card"><div class="hd" data-i="hdPie"></div><div class="pc"><div id="pie" style="width:160px"></div>
+  <div class="card"><div class="hd" data-i="hdWeek"></div><div class="lg" id="lg"></div><div id="weekly"></div></div>
+  <div class="card"><div class="hd" data-i="hdPie"></div><div class="pc"><div id="pie" style="width:112px"></div>
    <div class="cnt"><div><span data-i="done"></span><b id="nc" style="background:var(--w1)"></b></div><div><span data-i="undone"></span><b id="ni" style="background:var(--dk)"></b></div></div></div></div>
  </div>
- <div class="card wide"><div class="hd" data-i="hdWeek"></div><div class="lg" id="lg"></div><div id="weekly"></div></div>
 </section>
 <section class="card" id="s-year" hidden><div class="hd" data-i="hdYear"></div><div class="stat" id="st1"></div><div class="wrap"><div id="hm" style="min-width:760px"></div></div><div id="ys" style="margin-top:14px"></div></section>
 <section class="card" id="s-garden" hidden><div class="hd" data-i="tGar"></div><div class="stat" id="st2"></div><div class="bar"><i id="lv"></i></div><div id="lvt" style="text-align:center;font-size:13px;color:var(--mut);margin-bottom:12px"></div><div class="garden" id="gd"></div><div class="hd" data-i="bdg" style="margin-top:16px"></div><div class="bd" id="bd"></div></section>
@@ -257,7 +274,7 @@ const sync=()=>{const a=pk(sel);vy=a[0];vm=a[1]-1};sync();
 const isD=(k,id)=>(st.done[k]||[]).includes(id),cnt=k=>st.habits.filter(h=>isD(k,h.id)).length,pc=k=>st.habits.length?cnt(k)/st.habits.length:0,pr=v=>Math.round(v*100)+"%";
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const loc=()=>LANG==="ar"?"ar-EG-u-nu-latn":"en-US";
-let qi=0;const setQ=i=>{const t=TX[LANG],c=pc(today),q=c>=1?t.qh:(new Date().getHours()>=17&&c<.5&&st.habits.length?t.ql:t.q);qi=i%q.length;$("qt").textContent=q[qi]};
+let qi=0;const setQ=i=>{const t=TX[LANG],c=pc(today),q=c>=1?t.qh:(new Date().getHours()>=17&&c<.5&&st.habits.length?t.ql:t.q);qi=i%q.length;$("qt").textContent=q[qi];const q2=$("qt2");if(q2)q2.textContent=q[qi]};
 function greet(){const t=TX[LANG],h=new Date().getHours();$("gr").textContent=(h>=5&&h<12?t.g1:h>=12&&h<17?t.g2:t.g3)+(st.name?" "+st.name:"");$("gs").textContent=t.gs}
 function applyLang(){const t=TX[LANG],r=LANG==="ar",e=document.documentElement;e.lang=LANG;e.dir=r?"rtl":"ltr";document.title="Khalendar — "+t.hdGrid;
  document.querySelectorAll("[data-i]").forEach(x=>x.textContent=t[x.dataset.i]);
@@ -269,7 +286,7 @@ function render(){
  const t=TX[LANG],rtl=LANG==="ar",H=st.habits.length,dim=new Date(vy,vm+1,0).getDate();
  $("mo").value=vm;$("yr").value=vy;$("dt").value=sel;
  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("p",b.dataset.tab===tab));
- if(tab==="week")tab="home";["home","year","garden","day"].forEach(n=>$("s-"+n).hidden=n!==tab);
+ if(tab==="week")tab="home";$("tp").hidden=MOB()?(tab!=="home"||P0.tpx===1):$("tp").hidden;["home","year","garden","day"].forEach(n=>$("s-"+n).hidden=n!==tab);
  const P=[],ks=[];for(let d=1;d<=dim;d++){const k=mk(vy,vm,d);ks.push(k);P.push(pc(k))}
  const comp=ks.reduce((a,k)=>a+cnt(k),0),tot=H*dim;
  $("nc").textContent=comp;$("ni").textContent=tot-comp;
@@ -281,7 +298,7 @@ function render(){
  if(tot){if(f>0&&f<1)sv+=lab(f,-Math.PI/2+f*Math.PI)+lab(1-f,-Math.PI/2+f*2*Math.PI+(1-f)*Math.PI);else sv+=`<text x="${C}" y="${C+5}" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:15px">${f>=1?"100%":"0%"}</text>`}
  $("pie").innerHTML=`<svg viewBox="0 0 140 140">${sv}</svg>`;
  // daily area
- const W=900,Ht=230,L=34,Rr=16,T=22,B=26,iw=W-L-Rr,ih=Ht-T-B,Y=v=>Ht-B-v*ih;
+ const W=900,Ht=185,L=34,Rr=16,T=22,B=26,iw=W-L-Rr,ih=Ht-T-B,Y=v=>Ht-B-v*ih;
  const X=d=>{const q=dim>1?(d-1)*iw/(dim-1):0;return rtl?W-Rr-q:L+q};
  let g="";[0,.5,1].forEach(v=>g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11">${pr(v)}</text>`);
  const pts=P.map((v,i)=>X(i+1)+","+Y(v)).join(" ");let dl="";
@@ -324,7 +341,7 @@ function render(){
  renderExtra(wk);
 }
 const setSel=k=>{sel=k;sync();render()};
-function toggle(k,id){if(k!==today)return;const a=st.done[k]||(st.done[k]=[]),i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();render();const full=i<0&&st.habits.length&&cnt(k)===st.habits.length;tone(full?[523,659,784,1046]:i<0?[660,880]:[440]);if(full)confetti()}
+function toggle(k,id){if(k!==today)return;const a=st.done[k]||(st.done[k]=[]),i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();render();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}const full=i<0&&st.habits.length&&cnt(k)===st.habits.length;tone(full?[523,659,784,1046]:i<0?[660,880]:[440]);if(full)confetti()}
 const addDays=(k,n)=>{const a=pk(k);return dk(new Date(a[0],a[1]-1,a[2]+n))};
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-k],[data-sel],[data-nav],[data-day],[data-wk],[data-del],[data-tab],#tod,#mgb,#ah,#tkb,#lng,#thm,[data-tm],[data-md],#tgo,#trs,#shr,#bgb,#hlp,#snd,#qa2,[data-qa],[data-ch],[data-sh],[data-hd]");if(!b||b.disabled)return;
@@ -348,7 +365,7 @@ document.addEventListener("click",e=>{
  if(b.dataset.day)return setSel(addDays(sel,+b.dataset.day));
  if(b.dataset.wk)return setSel(addDays(sel,7*+b.dataset.wk));
  if(b.id==="tod"){today=nowKey();return setSel(today)}
- if(b.id==="tkb"){$("tp").hidden=!$("tp").hidden;return}
+ if(b.id==="tkb"){if(MOB()){P0.tpx=P0.tpx===1?0:1;sp();return render()}$("tp").hidden=!$("tp").hidden;return}
  if(b.id==="mgb"){$("mgp").hidden=!$("mgp").hidden;return}
  if(b.id==="lng"){LANG=LANG==="ar"?"en":"ar";P0.lang=LANG;sp();applyLang();return render()}
  if(b.id==="thm"){P0.theme=eff()==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",P0.theme);sp();$("thm").textContent=eff()==="dark"?"☀️":"🌙";return}
@@ -398,7 +415,7 @@ function renderExtra(wk){const t=TX[LANG],rtl=LANG==="ar",H=st.habits.length,s=s
  const ring=(v,c,tx)=>{const r=22,L2=2*Math.PI*r;return `<svg viewBox="0 0 56 56" width="56" height="56"><circle cx="28" cy="28" r="${r}" fill="none" style="stroke:var(--off);stroke-width:6"/><circle cx="28" cy="28" r="${r}" fill="none" stroke-linecap="round" transform="rotate(-90 28 28)" stroke-dasharray="${L2*v} ${L2}" style="stroke:var(${c});stroke-width:6"/><text x="28" y="33" text-anchor="middle" style="font-size:13px;font-weight:800;fill:var(--ink)">${tx}</text></svg>`};
  $("rg").innerHTML=`<div class="rg">${ring(pc(today),"--on",pr(pc(today)))}<span>${t.today}</span></div>`+st.habits.map((h,i)=>{const w=wk.filter(x=>isD(x.k,h.id)).length;return `<button class="rg" data-k="${today}" data-h="${h.id}">${ring(w/7,"--w"+(i%5+1),isD(today,h.id)?"✓":w)}<span>${esc(nm(h))}</span></button>`}).join("");
  const stt=a=>a.map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join("");
- setSky(s.cur);renderAct();renderPr();$("st1").innerHTML=stt([[t.cs,s.cur],[t.ls,s.best],[t.pd,s.perf]]);$("st2").innerHTML=stt([[t.lvl,lvl],[t.pts,s.pts],[t.cs,s.cur]]);
+ setSky(s.cur);renderAct();renderPr();$("stk").textContent="🔥 "+s.cur+" · "+pr(pc(today));$("st1").innerHTML=stt([[t.cs,s.cur],[t.ls,s.best],[t.pd,s.perf]]);$("st2").innerHTML=stt([[t.lvl,lvl],[t.pts,s.pts],[t.cs,s.cur]]);
  $("lv").style.width=(s.pts%300)/3+"%";$("lvt").textContent=t.nl(300-s.pts%300);
  $("gd").innerHTML=RARE.map((p,i)=>st.coll.includes(i)?`<div class="pl"><div class="e">${p.e}</div><b>${p[LANG]}</b></div>`:`<div class="pl" style="opacity:.3"><div class="e">❔</div></div>`).join("")+st.habits.map(h=>{const n=hs(h.id),ld=lastDone(h.id),e=ld<0?"🌰":ld>2?"🥀":n<3?"🌱":n<7?"🌿":n<14?"🪴":n<30?"🌳":"🌸";return `<div class="pl"><div class="e">${e}</div><b>${esc(nm(h))}</b><br><small>${n} ${t.dayw}</small></div>`}).join("");
  const bc={b1:s.total>=1,bp:s.perf>=1,b7:s.best>=7,bw:s.pw,b30:s.best>=30,b100:s.total>=100,b500:s.total>=500};
@@ -495,6 +512,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pop]");if(b)openPop(b.dataset.pop)});
 
 
+const MOB=()=>matchMedia("(max-width:700px)").matches;
 function timerDone(){const ar=LANG==="ar",t0=document.title;tone([523,659,784,1046]);setTimeout(()=>tone([784,1046,1318]),700);try{navigator.vibrate&&navigator.vibrate([300,150,300,150,500])}catch(e){}notify(ar?"انتهت الجلسة، خد استراحة قصيرة":"Session finished, take a short break");let f=0;const iv=setInterval(()=>{document.title=f++%2?t0:"⏰ "+(ar?"انتهى الوقت":"Time's up");if(f>16){clearInterval(iv);document.title=t0}},800);
  const d=ov(`<div style="font-size:60px">⏰</div><h3>${ar?"خلّصت الجلسة":"Session complete"}</h3><p style="color:var(--mut)">${ar?"شغل حلو. خد استراحة قصيرة وارجع.":"Nice work. Take a short break."}</p><div class="row" style="margin-top:12px"><button class="b" id="t5">${ar?"+ ٥ دقايق":"+ 5 min"}</button><button class="b p" id="tok">${ar?"تمام":"OK"}</button></div>`),cl=()=>{clearInterval(iv);document.title=t0;d.remove()};
  $("tok").onclick=cl;$("t5").onclick=()=>{cl();tm={m:"d",set:300,v:300,run:true,t0:Date.now(),lt:Date.now(),acc:tm.acc,sess:tm.sess};tmShow()}}
