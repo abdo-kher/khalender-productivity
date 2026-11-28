@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Khalendar | متتبع عاداتك</title>
 <meta name="description" content="متتبع عادات يومي بالعربي: سلسلة أيام، جنينة بتكبر، ومؤقت تركيز.">
-<meta name="theme-color" content="#56733a"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#56733a"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:title" content="Khalendar"><meta property="og:description" content="عاداتك نباتات بتكبر كل يوم. ابدأ سلسلتك."><meta property="og:image" content="icon-512.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -108,12 +108,20 @@ th.n{min-width:92px;max-width:104px;font-size:12px}td button{min-width:30px;heig
 .mg div{flex-wrap:wrap}.mg input[type=text]{flex:1 1 100%}
 }
 .bk{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}.bk .sm{flex-basis:100%;text-align:center}
+.bd span[data-qa]{cursor:pointer}
+@media(max-width:900px){.home3,.cols,.top,.stack{grid-template-columns:minmax(0,1fr)}.card{min-width:0}.wrap{max-width:100%}body{overflow-x:hidden}}
+@media(max-width:700px){.home3>.stack:first-child{grid-template-columns:minmax(0,1fr)}.ctl>*{min-width:0}}
+.ph{text-align:center;display:grid;gap:2px}.ph b{color:var(--on);font-size:15px}.ph span{font-size:13px;color:var(--mut)}.ph small{color:var(--mut)}
+.ring{position:relative;width:168px;margin:10px auto 4px}.rc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.rc b{font-size:34px;font-variant-numeric:tabular-nums;line-height:1}.rc small{color:var(--mut)}
+.tl2{display:grid;gap:4px;margin-top:10px;position:relative}.tr{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:12px;font-size:14px}.tr span{flex:1}.tr b{font-variant-numeric:tabular-nums}.tr.on{background:var(--off);outline:1.5px solid var(--on)}
+.tr .dt{width:10px;height:10px;border-radius:50%;border:2px solid var(--mut);flex:none}.tr.pass .dt{background:var(--on);border-color:var(--on)}.tr.pass:not(.on){opacity:.6}
+.chip{margin:10px auto 0;width:max-content;max-width:100%;background:var(--off);border:1px solid var(--on);color:var(--on);border-radius:20px;padding:4px 14px;font-weight:700;font-size:13px}
 </style>
 </head>
 <body>
 <main>
 <section class="top">
- <div class="card ctl">
+ <div class="card ctl"><img src="icon-192.png" alt="" style="width:36px;height:36px;border-radius:10px">
   <button class="b pv" data-nav="-1"></button>
   <select id="mo"></select>
   <input type="number" id="yr" min="2000" max="2100">
@@ -147,6 +155,7 @@ th.n{min-width:92px;max-width:104px;font-size:12px}td button{min-width:30px;heig
 <section class="card" id="mgp" hidden>
  <div class="hd" data-i="mgt"></div>
  <div class="mg" id="mgl"></div>
+ <div class="bd" id="mgc" style="margin-top:8px"></div>
  <div class="add"><input type="text" id="nh"><button class="b p" id="ah" data-i="add"></button></div>
  <div class="bk"><button class="b" id="bkx" data-i="bkx"></button><button class="b" id="bki" data-i="bki"></button><button class="b" id="bkn" data-i="bkn"></button><input type="file" id="bkf" accept=".json" hidden><div class="sm" id="bkt" data-i="bkt"></div></div>
 </section>
@@ -157,9 +166,10 @@ th.n{min-width:92px;max-width:104px;font-size:12px}td button{min-width:30px;heig
    <div class="r"><button class="b p" id="tgo">▶</button><button class="b" id="trs">⟲</button></div>
    <div class="r"><button class="b" data-tm="25">25</button><button class="b" data-tm="45">45</button><button class="b" data-tm="60">60</button><button class="b" data-tm="0">⏱</button></div></div>
   <div class="card"><div class="hd" data-i="act"></div><div class="act" id="act"></div></div>
+  <div class="card"><div class="hd" data-i="hPr"></div><div id="prc"></div></div>
  </div>
  <div class="card"><div class="hd" data-i="hdGrid"></div>
-  <div class="row"><button class="b pv" data-wk="-1"></button><b id="wr"></b><button class="b nx" data-wk="1"></button></div>
+  <div class="row"><button class="b pv" data-wk="-1"></button><b id="wr"></b><button class="b nx" data-wk="1"></button><button class="b p" id="qa2">＋</button></div>
   <div class="wrap" id="gw"></div></div>
  <div class="stack">
   <div class="card pq"><small data-i="pqt"></small><div id="pq"></div></div>
@@ -190,13 +200,13 @@ th.n{min-width:92px;max-width:104px;font-size:12px}td button{min-width:30px;heig
 const K="khalendar-v1",PK="khalendar-prefs";
 const MN={ar:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]};
 const WD={ar:["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"],en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]};
-const TX={ar:{tGar:"الجنينة",act:"اليوم",bkx:"⬇ نسخة احتياطية",bki:"⬆ استعادة نسخة",bkn:"🔔 تذكيرات",bkt:"بياناتك محفوظة على جهازك فقط. خد نسخة احتياطية كل فترة. التذكيرات بتشتغل والتطبيق مفتوح أو متثبّت.",hPast:"أيام فاتت",hFoc:"التركيز",hLrn:"سجل التعلّم",hMood:"مزاجك آخر ٧ أيام",tDay:"يومك",pqt:"💻 مذاكرة البرمجة",share:"📤 شارك إنجازك",bdg:"الأوسمة",tmln:"يومك على ساعة",note:"ملاحظة اليوم",ins:"ملاحظات على أدائك",rings:"حلقات الأسبوع",lvl:"المستوى",pts:"النقاط",cs:"🔥 سلسلة حالية",ls:"🏅 أطول سلسلة",pd:"⭐ أيام مثالية",dayw:"يوم",nxt:"التالي",nonxt:"خلّصت مهام اليوم 🎉",notePh:"اكتب درس اليوم أو مزاجك…",copied:"تم النسخ، شاركه 👍",timeUp:"⏰ انتهى الوقت!",
+const TX={ar:{tGar:"الجنينة",act:"اليوم",hPr:"مواقيت الصلاة",bkx:"⬇ نسخة احتياطية",bki:"⬆ استعادة نسخة",bkn:"🔔 تذكيرات",bkt:"بياناتك محفوظة على جهازك فقط. خد نسخة احتياطية كل فترة. التذكيرات بتشتغل والتطبيق مفتوح أو متثبّت.",hPast:"أيام فاتت",hFoc:"التركيز",hLrn:"سجل التعلّم",hMood:"مزاجك آخر ٧ أيام",tDay:"يومك",pqt:"💻 مذاكرة البرمجة",share:"📤 شارك إنجازك",bdg:"الأوسمة",tmln:"يومك على ساعة",note:"ملاحظة اليوم",ins:"ملاحظات على أدائك",rings:"حلقات الأسبوع",lvl:"المستوى",pts:"النقاط",cs:"🔥 سلسلة حالية",ls:"🏅 أطول سلسلة",pd:"⭐ أيام مثالية",dayw:"يوم",nxt:"التالي",nonxt:"خلّصت مهام اليوم 🎉",notePh:"اكتب درس اليوم أو مزاجك…",copied:"تم النسخ، شاركه 👍",timeUp:"⏰ انتهى الوقت!",
 nl:n=>`${n} نقطة للمستوى التالي`,sh:(l,s,p)=>`🌱 خلّصت ${p} من عاداتي النهارده · مستوى ${l} · سلسلة ${s} يوم — Khalendar`,i0:"سجّل كام يوم وهتظهر تحليلاتك هنا",i1:(d,p)=>`📅 أقوى يوم عندك: ${d} (${p})`,i2:(n,c)=>`🌧️ أضعف عادة آخر 30 يوم: ${n} (${c} مرة)`,i3:p=>p>=0?`📈 أنجزت أكتر من الأسبوع اللي فات بـ ${p}%`:`📉 أقل من الأسبوع اللي فات بـ ${-p}%، كمّل وهتعوّضها`,
 bs:{b1:"🌱 أول خطوة",bp:"⭐ يوم مثالي",b7:"🔥 ٧ أيام متواصلة",bw:"🌟 أسبوع مثالي",b30:"🏆 ٣٠ يوم متواصل",b100:"💯 ١٠٠ إنجاز",b500:"👑 ٥٠٠ إنجاز"},
 qh:["يوم مثالي! كمّل على نفس النَّفَس 💪","كده بتبني حياة جديدة عادة عادة"],ql:["لسه فيه وقت تقفل منه حاجة النهارده","ابدأ بأسهل عادة والباقي هيمشي"],
 pq:["الكود اللي كتبته امبارح أحسن من أول كود، كمّل","كل Bug بتحله بيخليك مبرمج أحسن","ساعة تركيز النهارده أحسن من عشر ساعات تشتت","مش لازم تفهم كل حاجة، المهم تكتب سطر كل يوم","اتعلم بالتطبيق: اكتب، اكسر، صلّح","كل مبرمج محترف كان مبتدئ ما استسلمش","قسّم المشكلة الكبيرة لمشاكل صغيرة وحلها واحدة واحدة","اقرأ الـ Error بهدوء، الحل غالباً مكتوب فيه","مشروع صغير تكمّله أحسن من ١٠ كورسات ما تخلصش"],today:"اليوم",tasks:"مهام اليوم",edit:"⚙ تعديل العادات",tHome:"الرئيسية",tWeek:"التقدم الأسبوعي",tYear:"ملخص السنة",hdGrid:"العادات اليومية",hdPie:"التقدم الشهري",hdDaily:"التقدم اليومي",hdWeek:"التقدم الأسبوعي",hdYear:"ملخص السنة",done:"مكتمل",undone:"غير مكتمل",add:"＋ إضافة",ph:"اكتب عادة جديدة (حتى 10 عادات)",del:"🗑 حذف",delc:"تأكيد الحذف؟",mgt:"إدارة العادات اليومية",wk:["الأسبوع الأول","الأسبوع الثاني","الأسبوع الثالث","الأسبوع الرابع","الأسبوع الخامس"],rate:"النسبة",dp:"التقدم اليومي",all:"ما شاء الله، خلّصت كل المهام 🎉",prog:(c,h,p)=>`أنجزت ${c} من ${h} (${p})`,none:"أضف عاداتك من زر «تعديل العادات»",ro:" · للعرض فقط، التعديل متاح لتاريخ اليوم",tag:" — اليوم",yr:(y,n)=>`أيام أنجزت فيها كل عاداتك في ${y}: ${n} يوم`,gs:"كل يوم خطوة، وكل خطوة تقرّبك من أفضل نسخة منك",g1:"صباح الخير ☀️",g2:"نهارك سعيد 🌤️",g3:"مساء الخير 🌙",
 q:["قليل دائم خير من كثير منقطع","خطوة صغيرة كل يوم تصنع فرقاً كبيراً","الاستمرار أهم من الكمال","اليوم عادة، وغداً شخصية جديدة","ابدأ الآن ولا تنتظر الظروف المثالية","من جدّ وجد، ومن زرع حصد","لا تكسر السلسلة!","عاداتك اليوم هي مستقبلك غداً"]},
-en:{tGar:"Garden",act:"Today",bkx:"⬇ Backup",bki:"⬆ Restore",bkn:"🔔 Reminders",bkt:"Your data lives only on this device. Back it up now and then. Reminders work while the app is open or installed.",hPast:"Earlier days",hFoc:"Focus",hLrn:"Learning log",hMood:"Your mood, last 7 days",tDay:"Your day",pqt:"💻 Coding study",share:"📤 Share",bdg:"Badges",tmln:"Your day timeline",note:"Daily note",ins:"Your insights",rings:"Weekly rings",lvl:"Level",pts:"Points",cs:"🔥 Current streak",ls:"🏅 Longest streak",pd:"⭐ Perfect days",dayw:"days",nxt:"Next",nonxt:"All done for today 🎉",notePh:"Write today’s lesson or mood…",copied:"Copied, now share it 👍",timeUp:"⏰ Time’s up!",
+en:{tGar:"Garden",act:"Today",hPr:"Prayer times",bkx:"⬇ Backup",bki:"⬆ Restore",bkn:"🔔 Reminders",bkt:"Your data lives only on this device. Back it up now and then. Reminders work while the app is open or installed.",hPast:"Earlier days",hFoc:"Focus",hLrn:"Learning log",hMood:"Your mood, last 7 days",tDay:"Your day",pqt:"💻 Coding study",share:"📤 Share",bdg:"Badges",tmln:"Your day timeline",note:"Daily note",ins:"Your insights",rings:"Weekly rings",lvl:"Level",pts:"Points",cs:"🔥 Current streak",ls:"🏅 Longest streak",pd:"⭐ Perfect days",dayw:"days",nxt:"Next",nonxt:"All done for today 🎉",notePh:"Write today’s lesson or mood…",copied:"Copied, now share it 👍",timeUp:"⏰ Time’s up!",
 nl:n=>`${n} points to next level`,sh:(l,s,p)=>`🌱 I completed ${p} of my habits today · Level ${l} · ${s}-day streak — Khalendar`,i0:"Log a few days and your insights will show up here",i1:(d,p)=>`📅 Your strongest day: ${d} (${p})`,i2:(n,c)=>`🌧️ Weakest habit, last 30 days: ${n} (${c} times)`,i3:p=>p>=0?`📈 You did ${p}% better than last week`:`📉 ${-p}% below last week, keep going and catch up`,
 bs:{b1:"🌱 First step",bp:"⭐ Perfect day",b7:"🔥 7-day streak",bw:"🌟 Perfect week",b30:"🏆 30-day streak",b100:"💯 100 done",b500:"👑 500 done"},
 qh:["Perfect day! Keep the momentum 💪","This is how a new life is built, habit by habit"],ql:["There’s still time to close something today","Start with the easiest habit, the rest will follow"],
@@ -211,7 +221,7 @@ if(P0.theme)document.documentElement.setAttribute("data-theme",P0.theme);
 const eff=()=>P0.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
 let LANG=P0.lang||"ar",tab="home";
 let st=null;try{st=JSON.parse(localStorage.getItem(K))}catch(e){}
-if(!st||!st.habits)st={habits:[0,1,3,5,8].map(i=>({id:"h"+i,name:DEF[i][0]})),done:{},nid:100,v:2};
+if(!st||!st.habits)st={habits:DEF.map((d,i)=>({id:"h"+i,name:d[0]})),done:{},nid:100,v:2};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 if(st.v!==2){if(st.habits.length===8&&st.habits.every((h,i)=>h.id==="h"+i))st.habits.push({id:"h8",name:DEF[8][0]},{id:"h9",name:DEF[9][0]});st.v=2;save()}
 ["skip","hard","chest","focus"].forEach(k=>st[k]=st[k]||{});st.coll=st.coll||[];st.learn=st.learn||[];
@@ -283,6 +293,7 @@ function render(){
  gt+=`<tr class="pr"><th class="n" style="font-size:11px;color:var(--mut)">${t.dp}</th>`+wk.map(x=>`<td>${pr(pc(x.k))}</td>`).join("")+`<td class="e">${pr(wk.reduce((a,x)=>a+pc(x.k),0)/7)}</td></tr></table>`;
  $("gw").innerHTML=gt;
  // manage
+ $("mgc").innerHTML=DEF.map((d,i)=>st.habits.some(h=>h.id==="h"+i)?"":`<span data-qa="${i}">＋ ${LANG==="ar"?d[0]:d[1]}</span>`).join("")+`<span class="x" style="opacity:1">${st.habits.length}/12</span>`;
  $("mgl").innerHTML=st.habits.map(h=>`<div><input type="text" value="${esc(nm(h))}" data-rn="${h.id}"><input type="time" value="${ht(h)}" data-ti="${h.id}" style="width:110px"><button class="b" data-del="${h.id}">${delId===h.id?t.delc:t.del}</button></div>`).join("");
  renderExtra(wk);
 }
@@ -290,7 +301,7 @@ const setSel=k=>{sel=k;sync();render()};
 function toggle(k,id){if(k!==today)return;const a=st.done[k]||(st.done[k]=[]),i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();render();const full=i<0&&st.habits.length&&cnt(k)===st.habits.length;tone(full?[523,659,784,1046]:i<0?[660,880]:[440]);if(full)confetti()}
 const addDays=(k,n)=>{const a=pk(k);return dk(new Date(a[0],a[1]-1,a[2]+n))};
 document.addEventListener("click",e=>{
- const b=e.target.closest("[data-k],[data-sel],[data-nav],[data-day],[data-wk],[data-del],[data-tab],#tod,#mgb,#ah,#tkb,#lng,#thm,[data-tm],[data-md],#tgo,#trs,#shr,#hlp,#snd,[data-ch],[data-sh],[data-hd]");if(!b||b.disabled)return;
+ const b=e.target.closest("[data-k],[data-sel],[data-nav],[data-day],[data-wk],[data-del],[data-tab],#tod,#mgb,#ah,#tkb,#lng,#thm,[data-tm],[data-md],#tgo,#trs,#shr,#hlp,#snd,#qa2,[data-qa],[data-ch],[data-sh],[data-hd]");if(!b||b.disabled)return;
  if(b.dataset.k&&b.dataset.h)return toggle(b.dataset.k,b.dataset.h);
  if(b.dataset.sel)return setSel(b.dataset.sel);
  if(b.dataset.tab){tab=b.dataset.tab;return render()}
@@ -298,10 +309,12 @@ document.addEventListener("click",e=>{
  if(b.id==="tgo"){if(tm.run){tm.v=tmNow();tm.run=false}else{if(tm.m==="d"&&tm.v<=0)tm.v=tm.set;tm.t0=tm.lt=Date.now();tm.run=true}return tmShow()}
  if(b.id==="trs"){tm.acc=0;tm.sess=0;save();tm.v=tm.m==="d"?tm.set:0;tm.run=false;return tmShow()}
  if(b.id==="shr")return shareImg();
+ if(b.id==="qa2"){const p=$("mgp");p.hidden=false;p.scrollIntoView({behavior:"smooth"});$("nh").focus();return}
+ if(b.dataset.qa){if(st.habits.length>=12)return toast(LANG==="ar"?"وصلت للحد الأقصى: 12 عادة":"Max 12 habits");const i=+b.dataset.qa;st.habits.push({id:"h"+i,name:DEF[i][0]});save();return render()}
  if(b.id==="hlp")return guide();
  if(b.id==="snd"){P0.snd=P0.snd===false;sp();b.textContent=P0.snd===false?"🔇":"🔊";return}
  if(b.hasAttribute("data-ch")){const r=Math.random(),fr=RARE.map((_,i)=>i).filter(i=>!st.coll.includes(i));let o;if(r>.5&&fr.length){const i=fr[Math.floor(Math.random()*fr.length)];st.coll.push(i);o={t:"p",i}}else o={t:"q",i:Math.floor(Math.random()*X.ar.q.length)};st.chest[today]=o;save();tone([523,784,1046]);confetti();return render()}
- if(b.hasAttribute("data-sh")){const y=addDays(today,-1),g=okd(y)?today:y;st.skip[g]=1;save();toast(X[LANG].shT);return render()}
+ if(b.hasAttribute("data-sh")){const y=addDays(today,-1),g=okd(y)?today:y;if(!confirm(LANG==="ar"?"تستخدم الدرع على يوم "+g+"؟ متاح مرة واحدة في الشهر.":"Use your shield on "+g+"? Once a month."))return;st.skip[g]=1;save();toast(X[LANG].shT);return render()}
  if(b.hasAttribute("data-hd")){st.hard[today]=!st.hard[today];save();return render()}
  if(b.dataset.md){if(sel===today){(st.mood=st.mood||{})[sel]=+b.dataset.md;save();render()}return}
  if(b.dataset.nav){vm+=+b.dataset.nav;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}const n=pk(today);sel=(vy===n[0]&&vm===n[1]-1)?today:mk(vy,vm,1);return render()}
@@ -312,7 +325,7 @@ document.addEventListener("click",e=>{
  if(b.id==="mgb"){$("mgp").hidden=!$("mgp").hidden;return}
  if(b.id==="lng"){LANG=LANG==="ar"?"en":"ar";P0.lang=LANG;sp();applyLang();return render()}
  if(b.id==="thm"){P0.theme=eff()==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",P0.theme);sp();$("thm").textContent=eff()==="dark"?"☀️":"🌙";return}
- if(b.id==="ah"){const v=$("nh").value.trim();if(v&&st.habits.length<10){st.habits.push({id:"h"+(st.nid++),name:v});save();$("nh").value="";render()}return}
+ if(b.id==="ah"){const v=$("nh").value.trim();if(v&&st.habits.length>=12){toast(LANG==="ar"?"وصلت للحد الأقصى: 12 عادة":"Max 12 habits");return}if(v){st.habits.push({id:"h"+(st.nid++),name:v});save();$("nh").value="";render()}return}
  if(b.dataset.del){if(delId===b.dataset.del){st.habits=st.habits.filter(h=>h.id!==delId);delId=null;save()}else delId=b.dataset.del;render()}
 });
 $("mo").onchange=e=>{vm=+e.target.value;const n=pk(today);sel=(vy===n[0]&&vm===n[1]-1)?today:mk(vy,vm,1);render()};
@@ -358,7 +371,7 @@ function renderExtra(wk){const t=TX[LANG],rtl=LANG==="ar",H=st.habits.length,s=s
  const ring=(v,c,tx)=>{const r=22,L2=2*Math.PI*r;return `<svg viewBox="0 0 56 56" width="56" height="56"><circle cx="28" cy="28" r="${r}" fill="none" style="stroke:var(--off);stroke-width:6"/><circle cx="28" cy="28" r="${r}" fill="none" stroke-linecap="round" transform="rotate(-90 28 28)" stroke-dasharray="${L2*v} ${L2}" style="stroke:var(${c});stroke-width:6"/><text x="28" y="33" text-anchor="middle" style="font-size:13px;font-weight:800;fill:var(--ink)">${tx}</text></svg>`};
  $("rg").innerHTML=`<div class="rg">${ring(pc(today),"--on",pr(pc(today)))}<span>${t.today}</span></div>`+st.habits.map((h,i)=>{const w=wk.filter(x=>isD(x.k,h.id)).length;return `<button class="rg" data-k="${today}" data-h="${h.id}">${ring(w/7,"--w"+(i%5+1),isD(today,h.id)?"✓":w)}<span>${esc(nm(h))}</span></button>`}).join("");
  const stt=a=>a.map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join("");
- setSky(s.cur);renderAct();$("st1").innerHTML=stt([[t.cs,s.cur],[t.ls,s.best],[t.pd,s.perf]]);$("st2").innerHTML=stt([[t.lvl,lvl],[t.pts,s.pts],[t.cs,s.cur]]);
+ setSky(s.cur);renderAct();renderPr();$("st1").innerHTML=stt([[t.cs,s.cur],[t.ls,s.best],[t.pd,s.perf]]);$("st2").innerHTML=stt([[t.lvl,lvl],[t.pts,s.pts],[t.cs,s.cur]]);
  $("lv").style.width=(s.pts%300)/3+"%";$("lvt").textContent=t.nl(300-s.pts%300);
  $("gd").innerHTML=RARE.map((p,i)=>st.coll.includes(i)?`<div class="pl"><div class="e">${p.e}</div><b>${p[LANG]}</b></div>`:`<div class="pl" style="opacity:.3"><div class="e">❔</div></div>`).join("")+st.habits.map(h=>{const n=hs(h.id),ld=lastDone(h.id),e=ld<0?"🌰":ld>2?"🥀":n<3?"🌱":n<7?"🌿":n<14?"🪴":n<30?"🌳":"🌸";return `<div class="pl"><div class="e">${e}</div><b>${esc(nm(h))}</b><br><small>${n} ${t.dayw}</small></div>`}).join("");
  const bc={b1:s.total>=1,bp:s.perf>=1,b7:s.best>=7,bw:s.pw,b30:s.best>=30,b100:s.total>=100,b500:s.total>=500};
@@ -393,10 +406,10 @@ $("lrn").onclick=e=>{const b=e.target.closest("[data-ld]");if(b){st.learn.splice
 
 let tc=0;
 const RARE=[{e:"🌵",ar:"صبار",en:"Cactus"},{e:"🌺",ar:"هيبسكس",en:"Hibiscus"},{e:"🪷",ar:"لوتس",en:"Lotus"},{e:"🌻",ar:"عباد شمس",en:"Sunflower"},{e:"🍄",ar:"عيش الغراب",en:"Mushroom"},{e:"🎋",ar:"خيزران",en:"Bamboo"}];
-const X={ar:{q:["اللي بيكمّل كل يوم بيوصل أبعد من اللي بيجري يوم ويقعد عشرة","نص ساعة بتركيز تفرق أكتر من ثلاث ساعات تشتت","ما تستناش الحماس، ابدأ والحماس هييجي","النبتة ما بتكبرش في يوم، بس بتكبر كل يوم","يوم صعب وعدّيته؟ ده أحسن من يوم سهل","أصغر خطوة النهارده أحسن من أكبر خطة بكرة"],act:"اليوم",open:"افتح صندوق اليوم",lock:"الصندوق (خلّص ٧٠٪ من عاداتك)",sh:"درع السلسلة",shu:"الدرع اتستخدم الشهر ده",shT:"الدرع حمى سلسلتك",hard:"يوم صعب (عادتين بس)",lq:"اتعلمت إيه في الجلسة؟",save:"حفظ",skip:"تخطي",next:"التالي",go:"يلا نبدأ",nm:"اسمك (اختياري)",min:"دقيقة",ses:"جلسة",hr:"ساعة",
-ob:[["🌱","أهلًا في Khalendar","علّم عاداتك كل يوم من الجدول، واليوم الجديد بيبدأ من الصفر. المهم الاستمرار مش الكمال."],["🔥","سلسلتك","كل يوم تخلّص فيه نص عاداتك بتزيد السلسلة. عندك درع 🛡️ مرة في الشهر يحميها، ولو يومك مزحوم فعّل «يوم صعب» وكفاية عادتين."],["🎁","صندوق اليوم","لما تخلّص ٧٠٪ من عاداتك يتفتح صندوق فيه مفاجأة: جملة، أو نبتة نادرة تتضاف للجنينة."],["🪴","الجنينة والسماء","كل عادة نبتة بتكبر مع التزامك، وخلفية الموقع بتتغير من فجر هادي لسماء نجوم كل ما سلسلتك تطول."],["⏱️","التركيز","المؤقت بيحسب وقت مذاكرتك. جلسة ٢٥ دقيقة تتسجل، وبعدها تكتب سطر «اتعلمت إيه»."],["📤","شارك إنجازك","كارت صورة فيه سلسلتك ونبتتك ومستواك، جاهز للواتساب والستوري."],["👋","نبدأ؟","تحب نناديك بإيه؟"]]},
+const X={ar:{q:["اللي بيكمّل كل يوم بيوصل أبعد من اللي بيجري يوم ويقعد عشرة","نص ساعة بتركيز تفرق أكتر من ثلاث ساعات تشتت","ما تستناش الحماس، ابدأ والحماس هييجي","النبتة ما بتكبرش في يوم، بس بتكبر كل يوم","يوم صعب وعدّيته؟ ده أحسن من يوم سهل","أصغر خطوة النهارده أحسن من أكبر خطة بكرة"],act:"اليوم",open:"افتح صندوق اليوم",lock:"الصندوق (خلّص ٧٠٪ من عاداتك)",sh:"درع السلسلة (مرة في الشهر)",shu:"الدرع مستخدم الشهر ده، بيتجدد أول الشهر",shT:"الدرع حمى سلسلتك",hard:"يوم صعب (عادتين بس)",lq:"اتعلمت إيه في الجلسة؟",save:"حفظ",skip:"تخطي",next:"التالي",go:"يلا نبدأ",nm:"اسمك (اختياري)",min:"دقيقة",ses:"جلسة",hr:"ساعة",
+ob:[["<img src=icon-192.png width=76 style=border-radius:20px>","أهلًا في Khalendar","علّم عاداتك كل يوم من الجدول، واليوم الجديد بيبدأ من الصفر. المهم الاستمرار مش الكمال."],["🔥","سلسلتك","كل يوم تخلّص فيه نص عاداتك بتزيد السلسلة. عندك درع 🛡️ مرة في الشهر يحميها، ولو يومك مزحوم فعّل «يوم صعب» وكفاية عادتين."],["🎁","صندوق اليوم","لما تخلّص ٧٠٪ من عاداتك يتفتح صندوق فيه مفاجأة: جملة، أو نبتة نادرة تتضاف للجنينة."],["🪴","الجنينة والسماء","كل عادة نبتة بتكبر مع التزامك، وخلفية الموقع بتتغير من فجر هادي لسماء نجوم كل ما سلسلتك تطول."],["⏱️","التركيز","المؤقت بيحسب وقت مذاكرتك. جلسة ٢٥ دقيقة تتسجل، وبعدها تكتب سطر «اتعلمت إيه»."],["📤","شارك إنجازك","كارت صورة فيه سلسلتك ونبتتك ومستواك، جاهز للواتساب والستوري."],["👋","نبدأ؟","تحب نناديك بإيه؟"]]},
 en:{q:["Showing up daily beats sprinting once in a while","Thirty focused minutes beat three scattered hours","Don’t wait for motivation, start and it follows","A plant doesn’t grow in a day, but it grows every day","Got through a hard day? That’s worth more than an easy one","The smallest step today beats the biggest plan tomorrow"],act:"Today",open:"Open today’s box",lock:"Box (finish 70% of habits)",sh:"Streak shield",shu:"Shield used this month",shT:"Shield protected your streak",hard:"Hard day (just 2 habits)",lq:"What did you learn this session?",save:"Save",skip:"Skip",next:"Next",go:"Let’s go",nm:"Your name (optional)",min:"min",ses:"sessions",hr:"h",
-ob:[["🌱","Welcome to Khalendar","Tick your habits each day from the grid. Every new day starts fresh. Consistency beats perfection."],["🔥","Your streak","Finish half your habits and the streak grows. A 🛡️ shield once a month protects it, and on a busy day turn on “Hard day” and two habits are enough."],["🎁","Daily box","Finish 70% of your habits to open a box with a surprise: a line, or a rare plant for your garden."],["🪴","Garden and sky","Each habit is a plant that grows as you stick with it, and the background moves from a calm dawn to a starry night as your streak grows."],["⏱️","Focus","The timer tracks your study time. A 25-minute session is logged, then you jot down what you learned."],["📤","Share","A picture card with your streak, plant and level, ready for WhatsApp or stories."],["👋","Ready?","What should we call you?"]]}};
+ob:[["<img src=icon-192.png width=76 style=border-radius:20px>","Welcome to Khalendar","Tick your habits each day from the grid. Every new day starts fresh. Consistency beats perfection."],["🔥","Your streak","Finish half your habits and the streak grows. A 🛡️ shield once a month protects it, and on a busy day turn on “Hard day” and two habits are enough."],["🎁","Daily box","Finish 70% of your habits to open a box with a surprise: a line, or a rare plant for your garden."],["🪴","Garden and sky","Each habit is a plant that grows as you stick with it, and the background moves from a calm dawn to a starry night as your streak grows."],["⏱️","Focus","The timer tracks your study time. A 25-minute session is logged, then you jot down what you learned."],["📤","Share","A picture card with your streak, plant and level, ready for WhatsApp or stories."],["👋","Ready?","What should we call you?"]]}};
 const closed=k=>{const H=st.habits.length;return H&&(cnt(k)/H>=.7||(st.hard[k]&&cnt(k)>=Math.min(2,H)))};
 function renderAct(){const t=X[LANG],c=st.chest[today],cl=closed(today),su=Object.keys(st.skip).some(k=>k.slice(0,7)===today.slice(0,7)),hd=st.hard[today];
  $("act").innerHTML=(c?`<div class="rw">🎁 ${c.t==="q"?esc(t.q[c.i]):RARE[c.i].e+" "+RARE[c.i][LANG]}</div>`:`<button class="b ${cl?"p":""}" data-ch ${cl?"":"disabled"}>🎁 ${cl?t.open:t.lock}</button>`)+`<button class="b" data-sh ${su?"disabled":""}>🛡️ ${su?t.shu:t.sh}</button><button class="b ${hd?"p":""}" data-hd>🌙 ${t.hard}${hd?" ✓":""}</button>`}
@@ -419,6 +432,34 @@ $("bkn").onclick=async()=>{if(!window.Notification)return toast(LANG==="ar"?"ا�
 const sent={};setInterval(()=>{if(!P0.nt)return;const d=new Date(),hm=p2(d.getHours())+":"+p2(d.getMinutes());st.habits.forEach(h=>{const k=today+h.id;if(ht(h)===hm&&!isD(today,h.id)&&!sent[k]){sent[k]=1;notify((LANG==="ar"?"وقت: ":"Time for: ")+nm(h))}})},20000);
 if(Object.keys(st.done).length>=7&&(!P0.bk||P0.bk<addDays(today,-14)))setTimeout(()=>toast(LANG==="ar"?"خد نسخة احتياطية من «تعديل العادات»":"Back up your data from “Edit habits”"),3000);
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+const PN=[["fajr","الفجر","Fajr"],["dhuhr","الظهر","Dhuhr"],["asr","العصر","Asr"],["maghrib","المغرب","Maghrib"],["isha","العشاء","Isha"]];
+function pTimes(d,la,lo){const r=Math.PI/180,sn=x=>Math.sin(x*r),cs=x=>Math.cos(x*r),fx=(a,b)=>a-b*Math.floor(a/b),tz=-d.getTimezoneOffset()/60,D=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12)/864e5+2440587.5-2451545,g=fx(357.529+.98560028*D,360),q=fx(280.459+.98564736*D,360),L=fx(q+1.915*sn(g)+.02*sn(2*g),360),e=23.439-3.6e-7*D,RA=fx(Math.atan2(cs(e)*sn(L),cs(L))/r,360)/15,eq=((q/15-RA+12)%24+24)%24-12,dc=Math.asin(sn(e)*sn(L))/r,dh=12+tz-lo/15-eq,H=c=>Math.acos(Math.max(-1,Math.min(1,c)))/r/15,t=a=>H((-sn(a)-sn(dc)*sn(la))/(cs(dc)*cs(la))),A=Math.atan(1/(1+Math.tan(Math.abs(la-dc)*r)))/r,ta=H((sn(A)-sn(dc)*sn(la))/(cs(dc)*cs(la))),z=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),m=h=>z+Math.round(h*60)*6e4;
+ return{fajr:m((dh-t(19.5))*60/60),dhuhr:m(dh),asr:m(dh+ta),maghrib:m(dh+t(.833)),isha:m(dh+t(17.5))}}
+let ad=null;const IQ=15,idb=(m,v)=>new Promise((ok,no)=>{const q=indexedDB.open("khal",1);q.onupgradeneeded=()=>q.result.createObjectStore("f");q.onerror=()=>no();q.onsuccess=()=>{const s=q.result.transaction("f",m==="get"?"readonly":"readwrite").objectStore("f"),r=m==="get"?s.get("adhan"):s.put(v,"adhan");r.onsuccess=()=>ok(r.result);r.onerror=()=>no()}});
+function stopAdhan(){if(ad){ad.pause();ad=null}renderPr()}
+async function playAdhan(){if(ad)ad.pause();let src="adhan.mp3";try{const f=await idb("get");if(f)src=URL.createObjectURL(f)}catch(e){}const f=()=>tone([392,494,587,494,392]),a=new Audio(src);ad=a;a.onerror=()=>{ad=null;f();renderPr()};a.onended=()=>{ad=null;renderPr()};a.play().then(renderPr).catch(()=>{ad=null;f()})}
+const PI={fajr:"🌅",dhuhr:"☀️",asr:"🌤️",maghrib:"🌇",isha:"🌙"};
+function renderPr(){const ar=LANG==="ar",[la,lo]=P0.loc||[30.0444,31.2357],d=new Date(),n=Date.now(),T=pTimes(d,la,lo),Y=pTimes(new Date(n-864e5),la,lo),Tm=pTimes(new Date(n+864e5),la,lo),on=P0.adh!==false,tm=x=>new Date(x).toLocaleTimeString(loc(),{hour:"numeric",minute:"2-digit"});
+ let nx=PN.findIndex(p=>T[p[0]]>n),prev,nt,lab,iq=PN.findIndex(p=>n>=T[p[0]]&&n<T[p[0]]+IQ*6e4),cur;
+ if(iq>=0){cur=iq;prev=T[PN[iq][0]];nt=prev+IQ*6e4;lab=(ar?"متبقي على إقامة ":"Until iqama of ")+PN[iq][ar?1:2]}
+ else{if(nx<0){cur=0;prev=T.isha;nt=Tm.fajr}else{cur=nx;prev=nx?T[PN[nx-1][0]]:Y.isha;nt=T[PN[nx][0]]}lab=(ar?"متبقي على صلاة ":"Until ")+PN[cur][ar?1:2]}
+ const m=Math.max(0,Math.ceil((nt-n)/6e4)),fr=Math.min(1,Math.max(0,(n-prev)/(nt-prev))),C=2*Math.PI*66,pad=x=>String(x).padStart(2,"0"),
+ hj=d.toLocaleDateString(ar?"ar-EG-u-ca-islamic-umalqura":"en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}),gr=d.toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"}),ip=PN[cur][0],it=(iq>=0?T[ip]:nx<0?Tm.fajr:T[ip])+IQ*6e4;
+ $("prc").innerHTML=`<div class="ph"><b>${hj}</b><span>${gr}</span><small>📍 ${P0.loc?(ar?"حسب موقعك":"Your location"):(ar?"القاهرة (افتراضي)":"Cairo (default)")}</small></div>
+ <div class="ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="66" fill="none" stroke="var(--off)" stroke-width="12" stroke-dasharray="7 4"/><circle cx="80" cy="80" r="66" fill="none" stroke="var(--on)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*fr} ${C}" transform="rotate(-90 80 80)"/></svg><div class="rc"><b>${pad(Math.floor(m/60))}:${pad(m%60)}</b><small>${ar?"ساعة : دقيقة":"hr : min"}</small></div></div>
+ <div class="sm" style="text-align:center;font-weight:700;color:var(--on)">${lab}</div>
+ <div class="tl2">${PN.map((p,i)=>`<div class="tr${i===cur?" on":""}${n>=T[p[0]]?" pass":""}"><i class="dt"></i><span>${PI[p[0]]} ${p[ar?1:2]}</span><b>${tm(T[p[0]])}</b><button class="x1" data-pb="${p[0]}" title="${ar?"تنبيه الأذان":"Adhan alert"}">${on&&(P0.pr||{})[p[0]]!==false?"🔔":"🔕"}</button></div>`).join("")}</div>
+ <div class="chip">${ar?"إقامة "+PN[cur][1]:"Iqama · "+PN[cur][2]} · ${tm(it)}</div>
+ <div class="bk"><button class="b ${on?"":"p"}" data-adh>${on?(ar?"الأذان شغال":"Adhan on"):(ar?"تشغيل الأذان":"Turn on")}</button><button class="b" data-adt>${ad?"⏹":"🔊"} ${ad?(ar?"إيقاف":"Stop"):(ar?"تجربة":"Test")}</button><button class="b" data-adf>🎵 ${ar?"اختر صوت الأذان":"Choose adhan audio"}</button><input type="file" id="adfi" accept="audio/*" hidden></div>
+ <div class="sm" style="text-align:center">${ar?"الأذان بيشتغل تلقائي والتطبيق مفتوح. التوقيت بطريقة الهيئة المصرية.":"Adhan plays automatically while the app is open. Egyptian method."}</div>`}
+$("prc").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.pb){P0.pr=P0.pr||{};P0.pr[b.dataset.pb]=P0.pr[b.dataset.pb]===false;sp();return renderPr()}
+ if(b.hasAttribute("data-adt"))return ad?stopAdhan():playAdhan();
+ if(b.hasAttribute("data-adf"))return $("adfi").click();
+ if(b.hasAttribute("data-adh")){P0.adh=P0.adh===false;sp();renderPr()}};
+$("prc").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f&&e.target.id==="adfi")idb("put",f).then(()=>{toast(LANG==="ar"?"تم حفظ صوت الأذان":"Adhan audio saved");playAdhan()}).catch(()=>toast(LANG==="ar"?"تعذر حفظ الملف":"Could not save"))};
+document.addEventListener("pointerdown",()=>{if(P0.asked)return;P0.asked=1;sp();const nt=()=>window.Notification&&Notification.requestPermission();navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{P0.loc=[p.coords.latitude,p.coords.longitude];sp();renderPr();nt()},nt,{timeout:8000}):nt()},{once:true});
+const sentP={};setInterval(()=>{renderPr();if(P0.adh===false)return;const [la,lo]=P0.loc||[30.0444,31.2357],T=pTimes(new Date(),la,lo),n=Date.now();PN.forEach(p=>{const k=today+p[0];if(P0.pr&&P0.pr[p[0]]===false)return;if(Math.abs(n-T[p[0]])<45e3&&!sentP[k]){sentP[k]=1;notify((LANG==="ar"?"حان وقت صلاة ":"Time for ")+p[LANG==="ar"?1:2]);playAdhan()}})},15000);
 applyLang();render();if(!st.seen)guide();
 </script>
 </body>
