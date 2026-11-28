@@ -118,12 +118,39 @@ th.n{min-width:92px;max-width:104px;font-size:12px}td button{min-width:30px;heig
 .chip{margin:10px auto 0;width:max-content;max-width:100%;background:var(--off);border:1px solid var(--on);color:var(--on);border-radius:20px;padding:4px 14px;font-weight:700;font-size:13px}
 .pbs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pbs .b{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;font-weight:700}.pbs small{color:var(--mut);font-weight:400;font-size:11px;min-height:14px}
 .ov>.pop{position:relative;max-height:88vh;overflow:auto;width:min(440px,100%);max-width:440px;background:var(--card);border-radius:16px;padding:14px;text-align:start}.pop .card{border:0;padding:0;background:none}.pop .cl{position:absolute;inset-inline-start:12px;top:10px;z-index:2;font-size:24px;color:#fff;line-height:1}
+#bg{position:fixed;inset:0;z-index:-1;pointer-events:none}#bg{background:center/cover no-repeat}#bg::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:.3}
+.mi{animation:dr 55s ease-in-out infinite alternate}@keyframes dr{to{transform:translateX(140px)}}@media(prefers-reduced-motion:reduce){.mi{animation:none}}
+.home3{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px}.hl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gb{display:grid;line-height:1.25}.gb #gr{font-size:14px;font-weight:700}.gb small{font-size:11px;color:var(--mut)}
+#ck{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--mut)}
+.tmr{display:flex;align-items:center;gap:4px;background:var(--off);border-radius:12px;padding:3px 6px}
+#tv{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;min-width:48px;text-align:center}
+.tmr .b{padding:2px 7px;font-size:12px;min-height:26px;line-height:1}
+.term{display:flex;align-items:center;gap:8px;background:#1b211a;color:#cfe3b0;border-radius:10px;padding:6px 12px;font:12px/1.6 ui-monospace,Consolas,Cairo,monospace;max-width:440px;direction:rtl}
+.term .dts{display:flex;gap:4px}.term .dts i{width:8px;height:8px;border-radius:50%;background:#e0685a}.term .dts i:nth-child(2){background:#e0b35a}.term .dts i:nth-child(3){background:#7fbf6a}
+.term small{color:#8fb27a;white-space:nowrap}.term #pq{transition:opacity .4s}.term #pq::before{content:"// ";color:#6f8a5a}.term #pq::after{content:"▌";margin-inline-start:3px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.ctl .q{font-size:12px;color:var(--mut);flex:1 1 180px;min-width:0}
+.ic{position:relative;padding:5px 9px}.ic small{font-size:0}.ic small:not(:empty)::after{content:"";display:block;width:8px;height:8px;border-radius:50%;background:#e0a030;position:absolute;top:2px;inset-inline-end:2px}
+#pbm{font-size:11px!important;margin-inline-start:4px;color:var(--mut)}#pbm:not(:empty)::after{display:none!important}
+#bg{background:center/cover no-repeat;animation:kb 70s ease-in-out infinite alternate;transform-origin:50% 60%}@keyframes kb{to{transform:scale(1.07)}}
+#bg::after{background:linear-gradient(180deg,rgba(8,12,10,.38),rgba(8,12,10,.12) 35%,rgba(8,12,10,.5))!important;opacity:1!important}
+@media(prefers-reduced-motion:reduce){#bg{animation:none}}
+@media(max-width:900px){.home3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#pbm{display:none}.term{max-width:100%;width:100%}.hdr{padding:8px}.hl{gap:8px}}
 </style>
 </head>
 <body>
+<div id="bg" aria-hidden="true"></div>
 <main>
 <section class="top">
- <div class="card ctl"><img src="icon-192.png" alt="" style="width:36px;height:36px;border-radius:10px">
+ <div class="card hdr">
+  <div class="hl"><img src="icon-192.png" alt="" style="width:32px;height:32px;border-radius:9px">
+   <div class="gb"><span id="gr"></span><small id="gs"></small></div><span id="ck"></span>
+   <div class="tmr"><span id="tv">25:00</span><button class="b p" id="tgo">▶</button><button class="b" id="trs">⟲</button><button class="b" data-tm="25">25</button><button class="b" data-tm="45">45</button><button class="b" data-tm="60">60</button><button class="b" data-tm="0">⏱</button></div></div>
+  <div class="term"><span class="dts"><i></i><i></i><i></i></span><small data-i="pqt"></small><span id="pq"></span></div>
+ </div>
+ <div class="card ctl">
   <button class="b pv" data-nav="-1"></button>
   <select id="mo"></select>
   <input type="number" id="yr" min="2000" max="2100">
@@ -131,17 +158,19 @@ th.n{min-width:92px;max-width:104px;font-size:12px}td button{min-width:30px;heig
   <button class="b p" id="tod" data-i="today"></button>
   <button class="b" id="tkb" data-i="tasks"></button>
   <button class="b" id="mgb" data-i="edit"></button>
+  <span class="q" id="qt"></span>
   <span class="sp"></span>
+  <button class="b ic" data-pop="act" title="اليوم / Today">🎁<small id="pam"></small></button>
+  <button class="b ic" data-pop="pr" title="مواقيت الصلاة / Prayer times">🕌<small id="pbm"></small></button>
+  <button class="b" id="bgb">🏞️</button>
   <button class="b" id="snd"></button>
   <button class="b" id="hlp">؟</button>
   <button class="b" id="lng"></button>
   <button class="b" id="thm"></button>
-  <span class="q" id="qt"></span>
  </div>
 </section>
 <nav class="tabs">
  <button class="b" data-tab="home" data-i="tHome"></button>
- <button class="b" data-tab="week" data-i="tWeek"></button>
  <button class="b" data-tab="year" data-i="tYear"></button>
  <button class="b" data-tab="garden" data-i="tGar"></button>
  <button class="b" data-tab="day" data-i="tDay"></button>
@@ -162,25 +191,16 @@ th.n{min-width:92px;max-width:104px;font-size:12px}td button{min-width:30px;heig
  <div class="bk"><button class="b" id="bkx" data-i="bkx"></button><button class="b" id="bki" data-i="bki"></button><button class="b" id="bkn" data-i="bkn"></button><input type="file" id="bkf" accept=".json" hidden><div class="sm" id="bkt" data-i="bkt"></div></div>
 </section>
 <section class="home3" id="s-home">
- <div class="stack">
-  <div class="card logo"><span id="gr"></span><small id="gs"></small></div>
-  <div class="card clk"><div class="tm" id="ck"></div><div class="tm2" id="tv">25:00</div>
-   <div class="r"><button class="b p" id="tgo">▶</button><button class="b" id="trs">⟲</button></div>
-   <div class="r"><button class="b" data-tm="25">25</button><button class="b" data-tm="45">45</button><button class="b" data-tm="60">60</button><button class="b" data-tm="0">⏱</button></div></div>
-  <div class="pbs"><button class="b" data-pop="act">🎁 <span data-i="act"></span><small id="pam"></small></button><button class="b" data-pop="pr">🕌 <span data-i="hPr"></span><small id="pbm"></small></button></div>
- </div>
  <div class="card"><div class="hd" data-i="hdGrid"></div>
   <div class="row"><button class="b pv" data-wk="-1"></button><b id="wr"></b><button class="b nx" data-wk="1"></button><button class="b p" id="qa2">＋</button></div>
   <div class="wrap" id="gw"></div></div>
  <div class="stack">
-  <div class="card pq"><small data-i="pqt"></small><div id="pq"></div></div>
+  <div class="card"><div class="hd" data-i="hdDaily"></div><div id="daily"></div></div>
   <div class="card"><div class="hd" data-i="hdPie"></div><div class="pc"><div id="pie" style="width:160px"></div>
    <div class="cnt"><div><span data-i="done"></span><b id="nc" style="background:var(--w1)"></b></div><div><span data-i="undone"></span><b id="ni" style="background:var(--dk)"></b></div></div></div></div>
  </div>
- <div class="card wide"><div class="hd" data-i="rings"></div><div class="rings" id="rg"></div></div>
- <div class="card wide"><div class="hd" data-i="hdDaily"></div><div id="daily"></div></div>
+ <div class="card wide"><div class="hd" data-i="hdWeek"></div><div class="lg" id="lg"></div><div id="weekly"></div></div>
 </section>
-<section class="card" id="s-week" hidden><div class="hd" data-i="hdWeek"></div><div class="lg" id="lg"></div><div id="weekly"></div></section>
 <section class="card" id="s-year" hidden><div class="hd" data-i="hdYear"></div><div class="stat" id="st1"></div><div class="wrap"><div id="hm" style="min-width:760px"></div></div><div id="ys" style="margin-top:14px"></div></section>
 <section class="card" id="s-garden" hidden><div class="hd" data-i="tGar"></div><div class="stat" id="st2"></div><div class="bar"><i id="lv"></i></div><div id="lvt" style="text-align:center;font-size:13px;color:var(--mut);margin-bottom:12px"></div><div class="garden" id="gd"></div><div class="hd" data-i="bdg" style="margin-top:16px"></div><div class="bd" id="bd"></div></section>
 <section class="cols" id="s-day" hidden>
@@ -196,6 +216,7 @@ th.n{min-width:92px;max-width:104px;font-size:12px}td button{min-width:30px;heig
  </div>
 </section>
 <div id="store" hidden>
+ <div id="rg"></div>
  <div class="card" id="c-act"><div class="hd" data-i="act"></div><div class="act" id="act"></div></div>
  <div class="card" id="c-pr"><div class="hd" data-i="hPr"></div><div id="prc"></div></div>
 </div>
@@ -209,13 +230,13 @@ const TX={ar:{tGar:"الجنينة",act:"اليوم",hPr:"مواقيت الصل�
 nl:n=>`${n} نقطة للمستوى التالي`,sh:(l,s,p)=>`🌱 خلّصت ${p} من عاداتي النهارده · مستوى ${l} · سلسلة ${s} يوم — Khalendar`,i0:"سجّل كام يوم وهتظهر تحليلاتك هنا",i1:(d,p)=>`📅 أقوى يوم عندك: ${d} (${p})`,i2:(n,c)=>`🌧️ أضعف عادة آخر 30 يوم: ${n} (${c} مرة)`,i3:p=>p>=0?`📈 أنجزت أكتر من الأسبوع اللي فات بـ ${p}%`:`📉 أقل من الأسبوع اللي فات بـ ${-p}%، كمّل وهتعوّضها`,
 bs:{b1:"🌱 أول خطوة",bp:"⭐ يوم مثالي",b7:"🔥 ٧ أيام متواصلة",bw:"🌟 أسبوع مثالي",b30:"🏆 ٣٠ يوم متواصل",b100:"💯 ١٠٠ إنجاز",b500:"👑 ٥٠٠ إنجاز"},
 qh:["يوم مثالي! كمّل على نفس النَّفَس 💪","كده بتبني حياة جديدة عادة عادة"],ql:["لسه فيه وقت تقفل منه حاجة النهارده","ابدأ بأسهل عادة والباقي هيمشي"],
-pq:["الكود اللي كتبته امبارح أحسن من أول كود، كمّل","كل Bug بتحله بيخليك مبرمج أحسن","ساعة تركيز النهارده أحسن من عشر ساعات تشتت","مش لازم تفهم كل حاجة، المهم تكتب سطر كل يوم","اتعلم بالتطبيق: اكتب، اكسر، صلّح","كل مبرمج محترف كان مبتدئ ما استسلمش","قسّم المشكلة الكبيرة لمشاكل صغيرة وحلها واحدة واحدة","اقرأ الـ Error بهدوء، الحل غالباً مكتوب فيه","مشروع صغير تكمّله أحسن من ١٠ كورسات ما تخلصش"],today:"اليوم",tasks:"مهام اليوم",edit:"⚙ تعديل العادات",tHome:"الرئيسية",tWeek:"التقدم الأسبوعي",tYear:"ملخص السنة",hdGrid:"العادات اليومية",hdPie:"التقدم الشهري",hdDaily:"التقدم اليومي",hdWeek:"التقدم الأسبوعي",hdYear:"ملخص السنة",done:"مكتمل",undone:"غير مكتمل",add:"＋ إضافة",ph:"اكتب عادة جديدة (حتى 10 عادات)",del:"🗑 حذف",delc:"تأكيد الحذف؟",mgt:"إدارة العادات اليومية",wk:["الأسبوع الأول","الأسبوع الثاني","الأسبوع الثالث","الأسبوع الرابع","الأسبوع الخامس"],rate:"النسبة",dp:"التقدم اليومي",all:"ما شاء الله، خلّصت كل المهام 🎉",prog:(c,h,p)=>`أنجزت ${c} من ${h} (${p})`,none:"أضف عاداتك من زر «تعديل العادات»",ro:" · للعرض فقط، التعديل متاح لتاريخ اليوم",tag:" — اليوم",yr:(y,n)=>`أيام أنجزت فيها كل عاداتك في ${y}: ${n} يوم`,gs:"كل يوم خطوة، وكل خطوة تقرّبك من أفضل نسخة منك",g1:"صباح الخير ☀️",g2:"نهارك سعيد 🌤️",g3:"مساء الخير 🌙",
+pq:["لسه بتعمل Bug؟ يعني بتكتب كود أصلاً","اشرب مية وارجع للـ Error بعين جديدة","سطر النهارده، سطرين بكرة، وبعد شهر يبقى تطبيق","مش فاهمها؟ اكتبها بإيدك من الأول","كل حاجة صعبة لحد ما تعملها مرتين","commit صغير كل يوم أحسن من مشروع كبير ما بيخلصش","Stack Overflow مش عيب، العيب تنسخ من غير ما تفهم","نام كويس، نص الـ Bugs بتتحل بالنوم","المشروع اللي بتأجله هو اللي هيعلّمك أكتر"],today:"اليوم",tasks:"مهام اليوم",edit:"⚙ تعديل العادات",tHome:"الرئيسية",tWeek:"التقدم الأسبوعي",tYear:"ملخص السنة",hdGrid:"العادات اليومية",hdPie:"التقدم الشهري",hdDaily:"التقدم اليومي",hdWeek:"التقدم الأسبوعي",hdYear:"ملخص السنة",done:"مكتمل",undone:"غير مكتمل",add:"＋ إضافة",ph:"اكتب عادة جديدة (حتى 12 عادة)",del:"🗑 حذف",delc:"تأكيد الحذف؟",mgt:"إدارة العادات اليومية",wk:["الأسبوع الأول","الأسبوع الثاني","الأسبوع الثالث","الأسبوع الرابع","الأسبوع الخامس"],rate:"النسبة",dp:"التقدم اليومي",all:"ما شاء الله، خلّصت كل المهام 🎉",prog:(c,h,p)=>`أنجزت ${c} من ${h} (${p})`,none:"أضف عاداتك من زر «تعديل العادات»",ro:" · للعرض فقط، التعديل متاح لتاريخ اليوم",tag:" — اليوم",yr:(y,n)=>`أيام أنجزت فيها كل عاداتك في ${y}: ${n} يوم`,gs:"كل يوم خطوة، وكل خطوة تقرّبك من أفضل نسخة منك",g1:"صباح الخير ☀️",g2:"نهارك سعيد 🌤️",g3:"مساء الخير 🌙",
 q:["قليل دائم خير من كثير منقطع","خطوة صغيرة كل يوم تصنع فرقاً كبيراً","الاستمرار أهم من الكمال","اليوم عادة، وغداً شخصية جديدة","ابدأ الآن ولا تنتظر الظروف المثالية","من جدّ وجد، ومن زرع حصد","لا تكسر السلسلة!","عاداتك اليوم هي مستقبلك غداً"]},
 en:{tGar:"Garden",act:"Today",hPr:"Prayer times",bkx:"⬇ Backup",bki:"⬆ Restore",bkn:"🔔 Reminders",bkt:"Your data lives only on this device. Back it up now and then. Reminders work while the app is open or installed.",hPast:"Earlier days",hFoc:"Focus",hLrn:"Learning log",hMood:"Your mood, last 7 days",tDay:"Your day",pqt:"💻 Coding study",share:"📤 Share",bdg:"Badges",tmln:"Your day timeline",note:"Daily note",ins:"Your insights",rings:"Weekly rings",lvl:"Level",pts:"Points",cs:"🔥 Current streak",ls:"🏅 Longest streak",pd:"⭐ Perfect days",dayw:"days",nxt:"Next",nonxt:"All done for today 🎉",notePh:"Write today’s lesson or mood…",copied:"Copied, now share it 👍",timeUp:"⏰ Time’s up!",
 nl:n=>`${n} points to next level`,sh:(l,s,p)=>`🌱 I completed ${p} of my habits today · Level ${l} · ${s}-day streak — Khalendar`,i0:"Log a few days and your insights will show up here",i1:(d,p)=>`📅 Your strongest day: ${d} (${p})`,i2:(n,c)=>`🌧️ Weakest habit, last 30 days: ${n} (${c} times)`,i3:p=>p>=0?`📈 You did ${p}% better than last week`:`📉 ${-p}% below last week, keep going and catch up`,
 bs:{b1:"🌱 First step",bp:"⭐ Perfect day",b7:"🔥 7-day streak",bw:"🌟 Perfect week",b30:"🏆 30-day streak",b100:"💯 100 done",b500:"👑 500 done"},
 qh:["Perfect day! Keep the momentum 💪","This is how a new life is built, habit by habit"],ql:["There’s still time to close something today","Start with the easiest habit, the rest will follow"],
-pq:["The code you wrote yesterday beats your first code, keep going","Every bug you fix makes you a better developer","One focused hour beats ten distracted ones","You don’t need to understand everything, just write a line a day","Learn by building: write, break, fix","Every pro developer was once a beginner who didn’t quit","Split big problems into small ones and solve them one by one","Read the error calmly, the answer is usually in it","One finished small project beats ten unfinished courses"],today:"Today",tasks:"Today’s tasks",edit:"⚙ Edit habits",tHome:"Home",tWeek:"Weekly progress",tYear:"Year summary",hdGrid:"Daily habits",hdPie:"Monthly progress",hdDaily:"Daily progress",hdWeek:"Weekly progress",hdYear:"Year summary",done:"Completed",undone:"Incomplete",add:"＋ Add",ph:"New habit (up to 10)",del:"🗑 Delete",delc:"Confirm delete?",mgt:"Manage daily habits",wk:["Week 1","Week 2","Week 3","Week 4","Week 5"],rate:"Rate",dp:"Daily %",all:"Amazing, all tasks done! 🎉",prog:(c,h,p)=>`Done ${c} of ${h} (${p})`,none:"Add your habits with “Edit habits”",ro:" · View only, editing is available for today",tag:" — Today",yr:(y,n)=>`Days you completed every habit in ${y}: ${n}`,gs:"Every day a step, every step brings you closer to your best self",g1:"Good morning ☀️",g2:"Have a great day 🌤️",g3:"Good evening 🌙",
+pq:["Still hitting bugs? That means you’re writing code","Drink some water, then reread the error fresh","A line today, two tomorrow, an app in a month","Don’t get it? Type it out from scratch","Everything is hard until you’ve done it twice","A small commit a day beats a big project that never ships","Stack Overflow is fine, copying without understanding isn’t","Sleep well, half of all bugs fix themselves overnight","The project you keep postponing will teach you the most"],today:"Today",tasks:"Today’s tasks",edit:"⚙ Edit habits",tHome:"Home",tWeek:"Weekly progress",tYear:"Year summary",hdGrid:"Daily habits",hdPie:"Monthly progress",hdDaily:"Daily progress",hdWeek:"Weekly progress",hdYear:"Year summary",done:"Completed",undone:"Incomplete",add:"＋ Add",ph:"New habit (up to 12)",del:"🗑 Delete",delc:"Confirm delete?",mgt:"Manage daily habits",wk:["Week 1","Week 2","Week 3","Week 4","Week 5"],rate:"Rate",dp:"Daily %",all:"Amazing, all tasks done! 🎉",prog:(c,h,p)=>`Done ${c} of ${h} (${p})`,none:"Add your habits with “Edit habits”",ro:" · View only, editing is available for today",tag:" — Today",yr:(y,n)=>`Days you completed every habit in ${y}: ${n}`,gs:"Every day a step, every step brings you closer to your best self",g1:"Good morning ☀️",g2:"Have a great day 🌤️",g3:"Good evening 🌙",
 q:["Small and steady beats big and rare","A small step every day makes a big difference","Consistency matters more than perfection","Today’s habit is tomorrow’s identity","Start now, don’t wait for perfect conditions","Don’t break the chain!","Your habits today are your future tomorrow"]}};
 const DEF=[["صلاة الفجر جماعة","Fajr prayer in congregation"],["قراءة القرآن","Read Quran"],["ذكر الله ألف مرة","Dhikr 1000 times"],["شرب 2.5 لتر من الماء","Drink 2.5 L of water"],["الذهاب للجيم","Go to the gym"],["المشي 20 دقيقة","Walk 20 minutes"],["تناول 3000 سعرة حرارية","Eat 3000 calories"],["النوم الساعة 11 مساءً","Sleep at 11 PM"],["قراءة 10 صفحات من كتاب","Read 10 pages of a book"],["الصدقة ولو بالقليل","Give charity, however small"]];
 const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,"0"),mk=(y,m,d)=>y+"-"+p2(m+1)+"-"+p2(d),pk=k=>k.split("-").map(Number);
@@ -248,7 +269,7 @@ function render(){
  const t=TX[LANG],rtl=LANG==="ar",H=st.habits.length,dim=new Date(vy,vm+1,0).getDate();
  $("mo").value=vm;$("yr").value=vy;$("dt").value=sel;
  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("p",b.dataset.tab===tab));
- ["home","week","year","garden","day"].forEach(n=>$("s-"+n).hidden=n!==tab);
+ if(tab==="week")tab="home";["home","year","garden","day"].forEach(n=>$("s-"+n).hidden=n!==tab);
  const P=[],ks=[];for(let d=1;d<=dim;d++){const k=mk(vy,vm,d);ks.push(k);P.push(pc(k))}
  const comp=ks.reduce((a,k)=>a+cnt(k),0),tot=H*dim;
  $("nc").textContent=comp;$("ni").textContent=tot-comp;
@@ -306,7 +327,7 @@ const setSel=k=>{sel=k;sync();render()};
 function toggle(k,id){if(k!==today)return;const a=st.done[k]||(st.done[k]=[]),i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();render();const full=i<0&&st.habits.length&&cnt(k)===st.habits.length;tone(full?[523,659,784,1046]:i<0?[660,880]:[440]);if(full)confetti()}
 const addDays=(k,n)=>{const a=pk(k);return dk(new Date(a[0],a[1]-1,a[2]+n))};
 document.addEventListener("click",e=>{
- const b=e.target.closest("[data-k],[data-sel],[data-nav],[data-day],[data-wk],[data-del],[data-tab],#tod,#mgb,#ah,#tkb,#lng,#thm,[data-tm],[data-md],#tgo,#trs,#shr,#hlp,#snd,#qa2,[data-qa],[data-ch],[data-sh],[data-hd]");if(!b||b.disabled)return;
+ const b=e.target.closest("[data-k],[data-sel],[data-nav],[data-day],[data-wk],[data-del],[data-tab],#tod,#mgb,#ah,#tkb,#lng,#thm,[data-tm],[data-md],#tgo,#trs,#shr,#bgb,#hlp,#snd,#qa2,[data-qa],[data-ch],[data-sh],[data-hd]");if(!b||b.disabled)return;
  if(b.dataset.k&&b.dataset.h)return toggle(b.dataset.k,b.dataset.h);
  if(b.dataset.sel)return setSel(b.dataset.sel);
  if(b.dataset.tab){tab=b.dataset.tab;return render()}
@@ -317,6 +338,7 @@ document.addEventListener("click",e=>{
  if(b.id==="qa2"){const p=$("mgp");p.hidden=false;p.scrollIntoView({behavior:"smooth"});$("nh").focus();return}
  if(b.dataset.qa){if(st.habits.length>=12)return toast(LANG==="ar"?"وصلت للحد الأقصى: 12 عادة":"Max 12 habits");const i=+b.dataset.qa;st.habits.push({id:"h"+i,name:DEF[i][0]});save();return render()}
  if(b.id==="hlp")return guide();
+ if(b.id==="bgb"){P0.bg=P0.bg==null?0:P0.bg>=4?null:P0.bg+1;sp();drawBg();return toast(P0.bg==null?(LANG==="ar"?"الخلفية تلقائي حسب وقت اليوم":"Background follows the time of day"):(LANG==="ar"?"مثبّتة: ":"Pinned: ")+BGN[P0.bg])}
  if(b.id==="snd"){P0.snd=P0.snd===false;sp();b.textContent=P0.snd===false?"🔇":"🔊";return}
  if(b.hasAttribute("data-ch")){const r=Math.random(),fr=RARE.map((_,i)=>i).filter(i=>!st.coll.includes(i));let o;if(r>.5&&fr.length){const i=fr[Math.floor(Math.random()*fr.length)];st.coll.push(i);o={t:"p",i}}else o={t:"q",i:Math.floor(Math.random()*X.ar.q.length)};st.chest[today]=o;save();tone([523,784,1046]);confetti();return render()}
  if(b.hasAttribute("data-sh")){const y=addDays(today,-1),g=okd(y)?today:y;if(!confirm(LANG==="ar"?"تستخدم الدرع على يوم "+g+"؟ متاح مرة واحدة في الشهر.":"Use your shield on "+g+"? Once a month."))return;st.skip[g]=1;save();toast(X[LANG].shT);return render()}
@@ -352,7 +374,7 @@ function toast(m){const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout
 function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();a.close()},700)}catch(e){}}
 setInterval(()=>{$("ck").textContent=new Date().toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit",second:"2-digit"});
  if(tm.run){const n=Date.now(),d=(n-(tm.lt||n))/1000;tm.lt=n;const f=st.focus[today]=st.focus[today]||{s:0,n:0};f.s+=d;tm.acc=(tm.acc||0)+d;if(tm.acc>=1500&&!tm.sess){tm.sess=1;f.n++;const h=st.habits.find(x=>/برمجة|cod/i.test(nm(x)));if(h&&!isD(today,h.id))(st.done[today]=st.done[today]||[]).push(h.id);save();render();askLearn()}else if(++tc%40===0)save()}
- if(tm.run&&tm.m==="d"&&tmNow()<=0){tm.run=false;tm.v=0;beep();toast(TX[LANG].timeUp);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}tmShow()},250);
+ if(tm.run&&tm.m==="d"&&tmNow()<=0){tm.run=false;tm.v=0;beep();toast(TX[LANG].timeUp);timerDone()}tmShow()},250);
 let pi=0;const setP=i=>{const q=TX[LANG].pq;pi=i%q.length;$("pq").textContent=q[pi]};
 setInterval(()=>{const q=$("pq");q.style.opacity=0;setTimeout(()=>{setP(pi+1);q.style.opacity=1},400)},8000);
 function confetti(){const em=["🎉","✨","🌟","🌱","🎊"];for(let i=0;i<36;i++){const s=document.createElement("span");s.className="cf";s.textContent=em[i%5];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
@@ -412,9 +434,9 @@ $("lrn").onclick=e=>{const b=e.target.closest("[data-ld]");if(b){st.learn.splice
 let tc=0;
 const RARE=[{e:"🌵",ar:"صبار",en:"Cactus"},{e:"🌺",ar:"هيبسكس",en:"Hibiscus"},{e:"🪷",ar:"لوتس",en:"Lotus"},{e:"🌻",ar:"عباد شمس",en:"Sunflower"},{e:"🍄",ar:"عيش الغراب",en:"Mushroom"},{e:"🎋",ar:"خيزران",en:"Bamboo"}];
 const X={ar:{q:["اللي بيكمّل كل يوم بيوصل أبعد من اللي بيجري يوم ويقعد عشرة","نص ساعة بتركيز تفرق أكتر من ثلاث ساعات تشتت","ما تستناش الحماس، ابدأ والحماس هييجي","النبتة ما بتكبرش في يوم، بس بتكبر كل يوم","يوم صعب وعدّيته؟ ده أحسن من يوم سهل","أصغر خطوة النهارده أحسن من أكبر خطة بكرة"],act:"اليوم",open:"افتح صندوق اليوم",lock:"الصندوق يفتح لما تخلّص ٧٠٪ من عاداتك",sh:"درع يحمي سلسلتك (مرة كل شهر)",shu:"الدرع خلص، بيرجع أول الشهر",shT:"الدرع حمى سلسلتك",hard:"يوم صعب (عادتين بس)",lq:"اتعلمت إيه في الجلسة؟",save:"حفظ",skip:"تخطي",next:"التالي",go:"يلا نبدأ",nm:"اسمك (اختياري)",min:"دقيقة",ses:"جلسة",hr:"ساعة",
-ob:[["<img src=icon-192.png width=76 style=border-radius:20px>","أهلًا في Khalendar","علّم عاداتك كل يوم من الجدول، واليوم الجديد بيبدأ من الصفر. المهم الاستمرار مش الكمال."],["🔥","سلسلتك","كل يوم تخلّص فيه نص عاداتك بتزيد السلسلة. عندك درع 🛡️ مرة في الشهر يحميها، ولو يومك مزحوم فعّل «يوم صعب» وكفاية عادتين."],["🎁","صندوق اليوم","لما تخلّص ٧٠٪ من عاداتك يتفتح صندوق فيه مفاجأة: جملة، أو نبتة نادرة تتضاف للجنينة."],["🪴","الجنينة والسماء","كل عادة نبتة بتكبر مع التزامك، وخلفية الموقع بتتغير من فجر هادي لسماء نجوم كل ما سلسلتك تطول."],["⏱️","التركيز","المؤقت بيحسب وقت مذاكرتك. جلسة ٢٥ دقيقة تتسجل، وبعدها تكتب سطر «اتعلمت إيه»."],["📤","شارك إنجازك","كارت صورة فيه سلسلتك ونبتتك ومستواك، جاهز للواتساب والستوري."],["👋","نبدأ؟","تحب نناديك بإيه؟"]]},
+ob:[["<img src=icon-192.png width=76 style=border-radius:20px>","أهلًا في Khalendar","علّم عاداتك كل يوم من الجدول، واليوم الجديد بيبدأ من الصفر. المهم الاستمرار مش الكمال."],["🔥","سلسلتك","كل يوم تخلّص فيه نص عاداتك بتزيد السلسلة. عندك درع 🛡️ مرة في الشهر يحميها، ولو يومك مزحوم فعّل «يوم صعب» وكفاية عادتين."],["🎁","صندوق اليوم","لما تخلّص ٧٠٪ من عاداتك يتفتح صندوق فيه مفاجأة: جملة، أو نبتة نادرة تتضاف للجنينة."],["🪴","الجنينة والمناظر","كل عادة نبتة بتكبر مع التزامك، وخلفية الموقع بتتغير مع وقت اليوم بين جبال وغابة وكثبان وبحر. وتقدر تثبّت اللي يعجبك من الزرار اللي فوق."],["⏱️","التركيز","المؤقت بيحسب وقت مذاكرتك. جلسة ٢٥ دقيقة تتسجل، وبعدها تكتب سطر «اتعلمت إيه»."],["📤","شارك إنجازك","كارت صورة فيه سلسلتك ونبتتك ومستواك، جاهز للواتساب والستوري."],["👋","نبدأ؟","تحب نناديك بإيه؟"]]},
 en:{q:["Showing up daily beats sprinting once in a while","Thirty focused minutes beat three scattered hours","Don’t wait for motivation, start and it follows","A plant doesn’t grow in a day, but it grows every day","Got through a hard day? That’s worth more than an easy one","The smallest step today beats the biggest plan tomorrow"],act:"Today",open:"Open today’s box",lock:"Box (finish 70% of habits)",sh:"Streak shield",shu:"Shield used, back next month",shT:"Shield protected your streak",hard:"Hard day (just 2 habits)",lq:"What did you learn this session?",save:"Save",skip:"Skip",next:"Next",go:"Let’s go",nm:"Your name (optional)",min:"min",ses:"sessions",hr:"h",
-ob:[["<img src=icon-192.png width=76 style=border-radius:20px>","Welcome to Khalendar","Tick your habits each day from the grid. Every new day starts fresh. Consistency beats perfection."],["🔥","Your streak","Finish half your habits and the streak grows. A 🛡️ shield once a month protects it, and on a busy day turn on “Hard day” and two habits are enough."],["🎁","Daily box","Finish 70% of your habits to open a box with a surprise: a line, or a rare plant for your garden."],["🪴","Garden and sky","Each habit is a plant that grows as you stick with it, and the background moves from a calm dawn to a starry night as your streak grows."],["⏱️","Focus","The timer tracks your study time. A 25-minute session is logged, then you jot down what you learned."],["📤","Share","A picture card with your streak, plant and level, ready for WhatsApp or stories."],["👋","Ready?","What should we call you?"]]}};
+ob:[["<img src=icon-192.png width=76 style=border-radius:20px>","Welcome to Khalendar","Tick your habits each day from the grid. Every new day starts fresh. Consistency beats perfection."],["🔥","Your streak","Finish half your habits and the streak grows. A 🛡️ shield once a month protects it, and on a busy day turn on “Hard day” and two habits are enough."],["🎁","Daily box","Finish 70% of your habits to open a box with a surprise: a line, or a rare plant for your garden."],["🪴","Garden and scenery","Each habit is a plant that grows as you stick with it, and the background shifts through the day between mountains, forest, dunes and sea. Pin your favorite with the button on top."],["⏱️","Focus","The timer tracks your study time. A 25-minute session is logged, then you jot down what you learned."],["📤","Share","A picture card with your streak, plant and level, ready for WhatsApp or stories."],["👋","Ready?","What should we call you?"]]}};
 const closed=k=>{const H=st.habits.length;return H&&(cnt(k)/H>=.7||(st.hard[k]&&cnt(k)>=Math.min(2,H)))};
 function renderAct(){const t=X[LANG],c=st.chest[today],cl=closed(today),su=Object.keys(st.skip).some(k=>k.slice(0,7)===today.slice(0,7)),hd=st.hard[today];
  $("pam").textContent=cl&&!c?(LANG==="ar"?"الصندوق جاهز":"Box ready"):"";$("act").innerHTML=(c?`<div class="rw">🎁 ${c.t==="q"?esc(t.q[c.i]):RARE[c.i].e+" "+RARE[c.i][LANG]}</div>`:`<button class="b ${cl?"p":""}" data-ch ${cl?"":"disabled"}>🎁 ${cl?t.open:t.lock}</button>`)+`<button class="b" data-sh ${su?"disabled":""}>🛡️ ${su?t.shu:t.sh}</button><button class="b ${hd?"p":""}" data-hd>🌙 ${t.hard}${hd?" ✓":""}</button>`}
@@ -471,6 +493,15 @@ function closePop(){if(!popEl)return;$("store").appendChild($("c-"+popId));popEl
 function openPop(k){closePop();popId=k;const d=document.createElement("div");d.className="ov";d.innerHTML='<div class="pop"><button class="x1 cl">×</button></div>';d.firstChild.appendChild($("c-"+k));d.onclick=e=>{if(e.target===d||e.target.classList.contains("cl"))closePop()};document.body.appendChild(d);popEl=d;render()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pop]");if(b)openPop(b.dataset.pop)});
+
+
+function timerDone(){const ar=LANG==="ar",t0=document.title;tone([523,659,784,1046]);setTimeout(()=>tone([784,1046,1318]),700);try{navigator.vibrate&&navigator.vibrate([300,150,300,150,500])}catch(e){}notify(ar?"انتهت الجلسة، خد استراحة قصيرة":"Session finished, take a short break");let f=0;const iv=setInterval(()=>{document.title=f++%2?t0:"⏰ "+(ar?"انتهى الوقت":"Time's up");if(f>16){clearInterval(iv);document.title=t0}},800);
+ const d=ov(`<div style="font-size:60px">⏰</div><h3>${ar?"خلّصت الجلسة":"Session complete"}</h3><p style="color:var(--mut)">${ar?"شغل حلو. خد استراحة قصيرة وارجع.":"Nice work. Take a short break."}</p><div class="row" style="margin-top:12px"><button class="b" id="t5">${ar?"+ ٥ دقايق":"+ 5 min"}</button><button class="b p" id="tok">${ar?"تمام":"OK"}</button></div>`),cl=()=>{clearInterval(iv);document.title=t0;d.remove()};
+ $("tok").onclick=cl;$("t5").onclick=()=>{cl();tm={m:"d",set:300,v:300,run:true,t0:Date.now(),lt:Date.now(),acc:tm.acc,sess:tm.sess};tmShow()}}
+const BGN=["فجر الوادي","صباح الجبل","نهار التلال","غروب ذهبي","ليل النجوم"];
+function bgIdx(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;return h>=4.5&&h<7?0:h>=7&&h<10?1:h>=10&&h<15.5?2:h>=15.5&&h<19?3:4}
+function drawBg(){const k=P0.bg==null?bgIdx():P0.bg,m=matchMedia("(max-width:700px),(max-aspect-ratio:1/1)").matches,u="bg-"+(k+1)+(m?"m":"")+".jpg";if(drawBg.u!==u){drawBg.u=u;$("bg").style.backgroundImage="url("+u+")"}$("bgb").textContent=P0.bg==null?"🏞️":"📌";$("bgb").title=LANG==="ar"?"تثبيت الخلفية":"Pin background"}
+setInterval(drawBg,6e5);addEventListener("resize",drawBg);drawBg();
 applyLang();render();if(!st.seen)guide();
 </script>
 </body>
