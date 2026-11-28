@@ -116,6 +116,8 @@ th.n{min-width:92px;max-width:104px;font-size:12px}td button{min-width:30px;heig
 .tl2{display:grid;gap:4px;margin-top:10px;position:relative}.tr{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:12px;font-size:14px}.tr span{flex:1}.tr b{font-variant-numeric:tabular-nums}.tr.on{background:var(--off);outline:1.5px solid var(--on)}
 .tr .dt{width:10px;height:10px;border-radius:50%;border:2px solid var(--mut);flex:none}.tr.pass .dt{background:var(--on);border-color:var(--on)}.tr.pass:not(.on){opacity:.6}
 .chip{margin:10px auto 0;width:max-content;max-width:100%;background:var(--off);border:1px solid var(--on);color:var(--on);border-radius:20px;padding:4px 14px;font-weight:700;font-size:13px}
+.pbs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pbs .b{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;font-weight:700}.pbs small{color:var(--mut);font-weight:400;font-size:11px;min-height:14px}
+.ov>.pop{position:relative;max-height:88vh;overflow:auto;width:min(440px,100%);max-width:440px;background:var(--card);border-radius:16px;padding:14px;text-align:start}.pop .card{border:0;padding:0;background:none}.pop .cl{position:absolute;inset-inline-start:12px;top:10px;z-index:2;font-size:24px;color:#fff;line-height:1}
 </style>
 </head>
 <body>
@@ -165,8 +167,7 @@ th.n{min-width:92px;max-width:104px;font-size:12px}td button{min-width:30px;heig
   <div class="card clk"><div class="tm" id="ck"></div><div class="tm2" id="tv">25:00</div>
    <div class="r"><button class="b p" id="tgo">▶</button><button class="b" id="trs">⟲</button></div>
    <div class="r"><button class="b" data-tm="25">25</button><button class="b" data-tm="45">45</button><button class="b" data-tm="60">60</button><button class="b" data-tm="0">⏱</button></div></div>
-  <div class="card"><div class="hd" data-i="act"></div><div class="act" id="act"></div></div>
-  <div class="card"><div class="hd" data-i="hPr"></div><div id="prc"></div></div>
+  <div class="pbs"><button class="b" data-pop="act">🎁 <span data-i="act"></span><small id="pam"></small></button><button class="b" data-pop="pr">🕌 <span data-i="hPr"></span><small id="pbm"></small></button></div>
  </div>
  <div class="card"><div class="hd" data-i="hdGrid"></div>
   <div class="row"><button class="b pv" data-wk="-1"></button><b id="wr"></b><button class="b nx" data-wk="1"></button><button class="b p" id="qa2">＋</button></div>
@@ -194,6 +195,10 @@ th.n{min-width:92px;max-width:104px;font-size:12px}td button{min-width:30px;heig
   <div class="card"><div class="hd" data-i="ins"></div><div id="in" class="insl"></div></div>
  </div>
 </section>
+<div id="store" hidden>
+ <div class="card" id="c-act"><div class="hd" data-i="act"></div><div class="act" id="act"></div></div>
+ <div class="card" id="c-pr"><div class="hd" data-i="hPr"></div><div id="prc"></div></div>
+</div>
 <div id="toast" hidden></div>
 </main>
 <script>
@@ -406,13 +411,13 @@ $("lrn").onclick=e=>{const b=e.target.closest("[data-ld]");if(b){st.learn.splice
 
 let tc=0;
 const RARE=[{e:"🌵",ar:"صبار",en:"Cactus"},{e:"🌺",ar:"هيبسكس",en:"Hibiscus"},{e:"🪷",ar:"لوتس",en:"Lotus"},{e:"🌻",ar:"عباد شمس",en:"Sunflower"},{e:"🍄",ar:"عيش الغراب",en:"Mushroom"},{e:"🎋",ar:"خيزران",en:"Bamboo"}];
-const X={ar:{q:["اللي بيكمّل كل يوم بيوصل أبعد من اللي بيجري يوم ويقعد عشرة","نص ساعة بتركيز تفرق أكتر من ثلاث ساعات تشتت","ما تستناش الحماس، ابدأ والحماس هييجي","النبتة ما بتكبرش في يوم، بس بتكبر كل يوم","يوم صعب وعدّيته؟ ده أحسن من يوم سهل","أصغر خطوة النهارده أحسن من أكبر خطة بكرة"],act:"اليوم",open:"افتح صندوق اليوم",lock:"الصندوق (خلّص ٧٠٪ من عاداتك)",sh:"درع السلسلة (مرة في الشهر)",shu:"الدرع مستخدم الشهر ده، بيتجدد أول الشهر",shT:"الدرع حمى سلسلتك",hard:"يوم صعب (عادتين بس)",lq:"اتعلمت إيه في الجلسة؟",save:"حفظ",skip:"تخطي",next:"التالي",go:"يلا نبدأ",nm:"اسمك (اختياري)",min:"دقيقة",ses:"جلسة",hr:"ساعة",
+const X={ar:{q:["اللي بيكمّل كل يوم بيوصل أبعد من اللي بيجري يوم ويقعد عشرة","نص ساعة بتركيز تفرق أكتر من ثلاث ساعات تشتت","ما تستناش الحماس، ابدأ والحماس هييجي","النبتة ما بتكبرش في يوم، بس بتكبر كل يوم","يوم صعب وعدّيته؟ ده أحسن من يوم سهل","أصغر خطوة النهارده أحسن من أكبر خطة بكرة"],act:"اليوم",open:"افتح صندوق اليوم",lock:"الصندوق يفتح لما تخلّص ٧٠٪ من عاداتك",sh:"درع يحمي سلسلتك (مرة كل شهر)",shu:"الدرع خلص، بيرجع أول الشهر",shT:"الدرع حمى سلسلتك",hard:"يوم صعب (عادتين بس)",lq:"اتعلمت إيه في الجلسة؟",save:"حفظ",skip:"تخطي",next:"التالي",go:"يلا نبدأ",nm:"اسمك (اختياري)",min:"دقيقة",ses:"جلسة",hr:"ساعة",
 ob:[["<img src=icon-192.png width=76 style=border-radius:20px>","أهلًا في Khalendar","علّم عاداتك كل يوم من الجدول، واليوم الجديد بيبدأ من الصفر. المهم الاستمرار مش الكمال."],["🔥","سلسلتك","كل يوم تخلّص فيه نص عاداتك بتزيد السلسلة. عندك درع 🛡️ مرة في الشهر يحميها، ولو يومك مزحوم فعّل «يوم صعب» وكفاية عادتين."],["🎁","صندوق اليوم","لما تخلّص ٧٠٪ من عاداتك يتفتح صندوق فيه مفاجأة: جملة، أو نبتة نادرة تتضاف للجنينة."],["🪴","الجنينة والسماء","كل عادة نبتة بتكبر مع التزامك، وخلفية الموقع بتتغير من فجر هادي لسماء نجوم كل ما سلسلتك تطول."],["⏱️","التركيز","المؤقت بيحسب وقت مذاكرتك. جلسة ٢٥ دقيقة تتسجل، وبعدها تكتب سطر «اتعلمت إيه»."],["📤","شارك إنجازك","كارت صورة فيه سلسلتك ونبتتك ومستواك، جاهز للواتساب والستوري."],["👋","نبدأ؟","تحب نناديك بإيه؟"]]},
-en:{q:["Showing up daily beats sprinting once in a while","Thirty focused minutes beat three scattered hours","Don’t wait for motivation, start and it follows","A plant doesn’t grow in a day, but it grows every day","Got through a hard day? That’s worth more than an easy one","The smallest step today beats the biggest plan tomorrow"],act:"Today",open:"Open today’s box",lock:"Box (finish 70% of habits)",sh:"Streak shield",shu:"Shield used this month",shT:"Shield protected your streak",hard:"Hard day (just 2 habits)",lq:"What did you learn this session?",save:"Save",skip:"Skip",next:"Next",go:"Let’s go",nm:"Your name (optional)",min:"min",ses:"sessions",hr:"h",
+en:{q:["Showing up daily beats sprinting once in a while","Thirty focused minutes beat three scattered hours","Don’t wait for motivation, start and it follows","A plant doesn’t grow in a day, but it grows every day","Got through a hard day? That’s worth more than an easy one","The smallest step today beats the biggest plan tomorrow"],act:"Today",open:"Open today’s box",lock:"Box (finish 70% of habits)",sh:"Streak shield",shu:"Shield used, back next month",shT:"Shield protected your streak",hard:"Hard day (just 2 habits)",lq:"What did you learn this session?",save:"Save",skip:"Skip",next:"Next",go:"Let’s go",nm:"Your name (optional)",min:"min",ses:"sessions",hr:"h",
 ob:[["<img src=icon-192.png width=76 style=border-radius:20px>","Welcome to Khalendar","Tick your habits each day from the grid. Every new day starts fresh. Consistency beats perfection."],["🔥","Your streak","Finish half your habits and the streak grows. A 🛡️ shield once a month protects it, and on a busy day turn on “Hard day” and two habits are enough."],["🎁","Daily box","Finish 70% of your habits to open a box with a surprise: a line, or a rare plant for your garden."],["🪴","Garden and sky","Each habit is a plant that grows as you stick with it, and the background moves from a calm dawn to a starry night as your streak grows."],["⏱️","Focus","The timer tracks your study time. A 25-minute session is logged, then you jot down what you learned."],["📤","Share","A picture card with your streak, plant and level, ready for WhatsApp or stories."],["👋","Ready?","What should we call you?"]]}};
 const closed=k=>{const H=st.habits.length;return H&&(cnt(k)/H>=.7||(st.hard[k]&&cnt(k)>=Math.min(2,H)))};
 function renderAct(){const t=X[LANG],c=st.chest[today],cl=closed(today),su=Object.keys(st.skip).some(k=>k.slice(0,7)===today.slice(0,7)),hd=st.hard[today];
- $("act").innerHTML=(c?`<div class="rw">🎁 ${c.t==="q"?esc(t.q[c.i]):RARE[c.i].e+" "+RARE[c.i][LANG]}</div>`:`<button class="b ${cl?"p":""}" data-ch ${cl?"":"disabled"}>🎁 ${cl?t.open:t.lock}</button>`)+`<button class="b" data-sh ${su?"disabled":""}>🛡️ ${su?t.shu:t.sh}</button><button class="b ${hd?"p":""}" data-hd>🌙 ${t.hard}${hd?" ✓":""}</button>`}
+ $("pam").textContent=cl&&!c?(LANG==="ar"?"الصندوق جاهز":"Box ready"):"";$("act").innerHTML=(c?`<div class="rw">🎁 ${c.t==="q"?esc(t.q[c.i]):RARE[c.i].e+" "+RARE[c.i][LANG]}</div>`:`<button class="b ${cl?"p":""}" data-ch ${cl?"":"disabled"}>🎁 ${cl?t.open:t.lock}</button>`)+`<button class="b" data-sh ${su?"disabled":""}>🛡️ ${su?t.shu:t.sh}</button><button class="b ${hd?"p":""}" data-hd>🌙 ${t.hard}${hd?" ✓":""}</button>`}
 function setSky(c){document.documentElement.dataset.sky=c>=30?"stars":c>=14?"dusk":c>=7?"day":"dawn"}
 function tone(a){if(P0.snd===false)return;try{const c=new(window.AudioContext||window.webkitAudioContext)();a.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+i*.12;o.connect(g);g.connect(c.destination);o.frequency.value=f;g.gain.setValueAtTime(.08,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.25);o.start(t0);o.stop(t0+.3)});setTimeout(()=>c.close(),900)}catch(e){}}
 function ov(h){const d=document.createElement("div");d.className="ov";d.innerHTML="<div>"+h+"</div>";document.body.appendChild(d);return d}
@@ -446,6 +451,7 @@ function renderPr(){const ar=LANG==="ar",[la,lo]=P0.loc||[30.0444,31.2357],d=new
  else{if(nx<0){cur=0;prev=T.isha;nt=Tm.fajr}else{cur=nx;prev=nx?T[PN[nx-1][0]]:Y.isha;nt=T[PN[nx][0]]}lab=(ar?"متبقي على صلاة ":"Until ")+PN[cur][ar?1:2]}
  const m=Math.max(0,Math.ceil((nt-n)/6e4)),fr=Math.min(1,Math.max(0,(n-prev)/(nt-prev))),C=2*Math.PI*66,pad=x=>String(x).padStart(2,"0"),
  hj=d.toLocaleDateString(ar?"ar-EG-u-ca-islamic-umalqura":"en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}),gr=d.toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"}),ip=PN[cur][0],it=(iq>=0?T[ip]:nx<0?Tm.fajr:T[ip])+IQ*6e4;
+ $("pbm").textContent=PN[cur][ar?1:2]+" · "+Math.floor(m/60)+":"+String(m%60).padStart(2,"0");
  $("prc").innerHTML=`<div class="ph"><b>${hj}</b><span>${gr}</span><small>📍 ${P0.loc?(ar?"حسب موقعك":"Your location"):(ar?"القاهرة (افتراضي)":"Cairo (default)")}</small></div>
  <div class="ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="66" fill="none" stroke="var(--off)" stroke-width="12" stroke-dasharray="7 4"/><circle cx="80" cy="80" r="66" fill="none" stroke="var(--on)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*fr} ${C}" transform="rotate(-90 80 80)"/></svg><div class="rc"><b>${pad(Math.floor(m/60))}:${pad(m%60)}</b><small>${ar?"ساعة : دقيقة":"hr : min"}</small></div></div>
  <div class="sm" style="text-align:center;font-weight:700;color:var(--on)">${lab}</div>
@@ -460,6 +466,11 @@ $("prc").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.datase
 $("prc").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f&&e.target.id==="adfi")idb("put",f).then(()=>{toast(LANG==="ar"?"تم حفظ صوت الأذان":"Adhan audio saved");playAdhan()}).catch(()=>toast(LANG==="ar"?"تعذر حفظ الملف":"Could not save"))};
 document.addEventListener("pointerdown",()=>{if(P0.asked)return;P0.asked=1;sp();const nt=()=>window.Notification&&Notification.requestPermission();navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{P0.loc=[p.coords.latitude,p.coords.longitude];sp();renderPr();nt()},nt,{timeout:8000}):nt()},{once:true});
 const sentP={};setInterval(()=>{renderPr();if(P0.adh===false)return;const [la,lo]=P0.loc||[30.0444,31.2357],T=pTimes(new Date(),la,lo),n=Date.now();PN.forEach(p=>{const k=today+p[0];if(P0.pr&&P0.pr[p[0]]===false)return;if(Math.abs(n-T[p[0]])<45e3&&!sentP[k]){sentP[k]=1;notify((LANG==="ar"?"حان وقت صلاة ":"Time for ")+p[LANG==="ar"?1:2]);playAdhan()}})},15000);
+let popEl=null,popId=null;
+function closePop(){if(!popEl)return;$("store").appendChild($("c-"+popId));popEl.remove();popEl=null}
+function openPop(k){closePop();popId=k;const d=document.createElement("div");d.className="ov";d.innerHTML='<div class="pop"><button class="x1 cl">×</button></div>';d.firstChild.appendChild($("c-"+k));d.onclick=e=>{if(e.target===d||e.target.classList.contains("cl"))closePop()};document.body.appendChild(d);popEl=d;render()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pop]");if(b)openPop(b.dataset.pop)});
 applyLang();render();if(!st.seen)guide();
 </script>
 </body>
